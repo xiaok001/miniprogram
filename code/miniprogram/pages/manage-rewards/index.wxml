@@ -1,0 +1,61 @@
+<view class="page-manage-rewards">
+  <view class="add-btn-container">
+    <button class="btn-primary add-btn" bindtap="showAddReward">+ 添加奖励</button>
+  </view>
+
+  <view class="reward-list" wx:if="{{rewards.length > 0}}">
+    <view class="reward-item" wx:for="{{rewards}}" wx:key="_id">
+      <view class="reward-icon">
+        <text>{{item.icon || '🎁'}}</text>
+      </view>
+      <view class="reward-info">
+        <text class="reward-title">{{item.title}}</text>
+        <text class="reward-cost">{{item.costPoints}} 积分</text>
+      </view>
+      <view class="reward-toggle" data-reward="{{item}}" bindtap="toggleReward">
+        <text class="toggle-text {{item.status === 'enabled' ? 'active' : 'inactive'}}">
+          {{item.status === 'enabled' ? '启用' : '禁用'}}
+        </text>
+      </view>
+    </view>
+  </view>
+
+  <empty-state wx:else icon="🎁" text="还没有奖励" />
+
+  <!-- 添加奖励弹窗 -->
+  <view class="modal-mask" wx:if="{{showAddForm}}" bindtap="hideAddForm">
+    <view class="modal-content" catchtap="">
+      <text class="modal-title">添加奖励</text>
+
+      <view class="form-group">
+        <text class="form-label">奖励名称</text>
+        <input class="form-input" placeholder="如：看电视30分钟" value="{{newReward.title}}" bindinput="onTitleInput" />
+      </view>
+
+      <view class="form-group">
+        <text class="form-label">兑换积分</text>
+        <input class="form-input" type="number" placeholder="30" value="{{newReward.costPoints}}" bindinput="onCostInput" />
+      </view>
+
+      <view class="form-group">
+        <text class="form-label">选择图标</text>
+        <view class="icon-grid">
+          <view
+            wx:for="{{iconOptions}}"
+            wx:key="*this"
+            class="icon-item {{newReward.icon === item ? 'selected' : ''}}"
+            data-icon="{{item}}"
+            bindtap="selectIcon"
+          >
+            <text>{{item}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="modal-actions">
+        <button class="btn-secondary" bindtap="hideAddForm">取消</button>
+        <button class="btn-primary" bindtap="addReward">添加</button>
+      </view>
+    </view>
+  </view>
+</view>

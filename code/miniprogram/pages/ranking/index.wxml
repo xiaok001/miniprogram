@@ -1,0 +1,31 @@
+<view class="page-ranking">
+  <view class="ranking-header">
+    <text class="ranking-title">🏆 家庭成长榜</text>
+    <text class="ranking-subtitle">本周成长值排名</text>
+    <text class="ranking-note">每个人都在进步 ✨</text>
+  </view>
+
+  <view class="ranking-list" wx:if="{{ranking.length > 0}}">
+    <view class="ranking-item {{index < 3 ? 'top-three' : ''}}" wx:for="{{ranking}}" wx:key="memberId">
+      <view class="rank-badge">
+        <text wx:if="{{item.rank === 1}}" class="medal">🥇</text>
+        <text wx:elif="{{item.rank === 2}}" class="medal">🥈</text>
+        <text wx:elif="{{item.rank === 3}}" class="medal">🥉</text>
+        <text wx:else class="rank-number">{{item.rank}}</text>
+      </view>
+      <view class="rank-avatar">
+        <text>{{item.avatar || '👦'}}</text>
+      </view>
+      <view class="rank-info">
+        <text class="rank-name">{{item.name}}</text>
+        <text class="rank-weekly">本周 +{{item.weeklyPoints}}</text>
+      </view>
+      <view class="rank-points">
+        <text class="rank-total">{{item.totalPoints}}</text>
+        <text class="rank-total-label">总积分</text>
+      </view>
+    </view>
+  </view>
+
+  <empty-state wx:else icon="🏆" text="暂无排行数据" />
+</view>

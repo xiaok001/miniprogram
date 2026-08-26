@@ -1,0 +1,132 @@
+.page-redemption-history {
+  min-height: 100vh;
+  background: #F5F5F5;
+}
+
+/* 筛选栏 */
+.filter-bar {
+  display: flex;
+  padding: 16rpx 24rpx;
+  background: #FFFFFF;
+  white-space: nowrap;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.filter-item {
+  display: inline-block;
+  padding: 12rpx 28rpx;
+  margin-right: 16rpx;
+  font-size: 26rpx;
+  color: #636E72;
+  background: #F5F5F5;
+  border-radius: 32rpx;
+}
+
+.filter-item.active {
+  background: #FF7A59;
+  color: #FFFFFF;
+}
+
+/* 记录列表 */
+.record-list {
+  padding: 16rpx 24rpx;
+}
+
+.record-item {
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 12rpx;
+}
+
+.record-icon {
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  background: rgba(255, 122, 89, 0.15);
+  border-radius: 16rpx;
+  margin-right: 16rpx;
+}
+
+.record-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.record-title {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #2D3436;
+  margin-bottom: 8rpx;
+}
+
+.record-meta {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.record-time {
+  font-size: 22rpx;
+  color: #636E72;
+}
+
+.record-status {
+  font-size: 22rpx;
+  padding: 2rpx 12rpx;
+  border-radius: 8rpx;
+}
+
+.record-status.pending {
+  background: rgba(255, 209, 102, 0.2);
+  color: #E6A817;
+}
+
+.record-status.approved {
+  background: rgba(6, 214, 160, 0.15);
+  color: #06D6A0;
+}
+
+.record-status.rejected {
+  background: rgba(230, 57, 70, 0.1);
+  color: #E63946;
+}
+
+.record-cost {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-left: 16rpx;
+}
+
+.cost-value {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #FF7A59;
+}
+
+.cost-label {
+  font-size: 22rpx;
+  color: #636E72;
+}
+
+/* 加载更多 */
+.load-more {
+  text-align: center;
+  padding: 32rpx;
+  font-size: 26rpx;
+  color: #636E72;
+}
+
+.no-more {
+  text-align: center;
+  padding: 32rpx;
+  font-size: 24rpx;
+  color: #B2BEC3;
+}

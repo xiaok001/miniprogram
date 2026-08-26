@@ -1,0 +1,206 @@
+.page-manage-members {
+  min-height: 100vh;
+  background: #F5F5F5;
+  padding: 24rpx;
+}
+
+.family-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+}
+
+.family-icon {
+  font-size: 48rpx;
+  margin-right: 16rpx;
+}
+
+.family-name {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #2D3436;
+}
+
+.add-btn-container {
+  margin-bottom: 24rpx;
+}
+
+.add-btn {
+  width: 100%;
+  font-size: 30rpx;
+}
+
+.member-list {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  overflow: hidden;
+}
+
+.member-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.member-item:last-child {
+  border-bottom: none;
+}
+
+.member-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44rpx;
+  background: #FFF5F2;
+  border-radius: 50%;
+  margin-right: 20rpx;
+}
+
+.member-info {
+  flex: 1;
+}
+
+.member-name {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #2D3436;
+  display: block;
+}
+
+.member-meta {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 4rpx;
+}
+
+.member-role {
+  font-size: 22rpx;
+  color: #3A86FF;
+  background: rgba(58, 134, 255, 0.1);
+  padding: 2rpx 12rpx;
+  border-radius: 8rpx;
+}
+
+.member-points {
+  font-size: 22rpx;
+  color: #FF7A59;
+  font-weight: 500;
+}
+
+.member-wechat {
+  font-size: 22rpx;
+  color: #636E72;
+  margin-top: 4rpx;
+  display: block;
+}
+
+.member-actions {
+  margin-left: 16rpx;
+}
+
+.invite-btn {
+  font-size: 22rpx;
+  background: #3A86FF;
+  color: #FFFFFF;
+  border: none;
+  padding: 8rpx 20rpx;
+  border-radius: 8rpx;
+  line-height: 1.5;
+}
+
+.invite-btn::after {
+  border: none;
+}
+
+/* 弹窗 */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: flex-end;
+  z-index: 1000;
+}
+
+.modal-content {
+  width: 100%;
+  background: #FFFFFF;
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 40rpx 32rpx;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.modal-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #2D3436;
+  display: block;
+  margin-bottom: 32rpx;
+  text-align: center;
+}
+
+.form-group {
+  margin-bottom: 28rpx;
+}
+
+.form-label {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #2D3436;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.form-input {
+  width: 100%;
+  height: 80rpx;
+  background: #F5F5F5;
+  border-radius: 12rpx;
+  padding: 0 20rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+.avatar-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.avatar-item {
+  width: 80rpx;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44rpx;
+  background: #F5F5F5;
+  border-radius: 50%;
+  border: 2rpx solid transparent;
+}
+
+.avatar-item.selected {
+  border-color: #FF7A59;
+  background: #FFF5F2;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 24rpx;
+  margin-top: 32rpx;
+}
+
+.modal-actions button {
+  flex: 1;
+}

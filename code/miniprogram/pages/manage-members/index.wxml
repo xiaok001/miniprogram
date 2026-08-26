@@ -1,0 +1,70 @@
+<view class="page-manage-members">
+  <!-- 家庭信息 -->
+  <view class="family-header">
+    <text class="family-icon">🏠</text>
+    <text class="family-name">{{familyName}}</text>
+  </view>
+
+  <!-- 添加按钮 -->
+  <view class="add-btn-container">
+    <button class="btn-primary add-btn" bindtap="showAddMember">+ 添加孩子</button>
+  </view>
+
+  <!-- 成员列表 -->
+  <view class="member-list" wx:if="{{members.length > 0}}">
+    <view class="member-item" wx:for="{{members}}" wx:key="_id">
+      <view class="member-avatar">
+        <text>{{item.avatar || (item.role === 'parent' ? '👨' : '👦')}}</text>
+      </view>
+      <view class="member-info">
+        <text class="member-name">{{item.name}}</text>
+        <view class="member-meta">
+          <text class="member-role">{{item.role === 'parent' ? '家长' : '孩子'}}</text>
+          <text class="member-points" wx:if="{{item.role === 'child'}}">{{item.points || 0}} 积分</text>
+        </view>
+        <text class="member-wechat" wx:if="{{item.role === 'child'}}">
+          {{item.wechatOpenId ? '已绑定微信' : '未绑定微信'}}
+        </text>
+      </view>
+      <view class="member-actions" wx:if="{{item.role === 'child' && !item.wechatOpenId}}">
+        <button class="invite-btn" data-member="{{item}}" bindtap="generateInviteCode">
+          生成绑定码
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <empty-state wx:else icon="👨‍👩‍👧‍👦" text="还没有家庭成员" />
+
+  <!-- 添加成员弹窗 -->
+  <view class="modal-mask" wx:if="{{showAddForm}}" bindtap="hideAddForm">
+    <view class="modal-content" catchtap="">
+      <text class="modal-title">添加孩子</text>
+
+      <view class="form-group">
+        <text class="form-label">孩子名称</text>
+        <input class="form-input" placeholder="如：小明" value="{{newMember.name}}" bindinput="onNameInput" />
+      </view>
+
+      <view class="form-group">
+        <text class="form-label">选择头像</text>
+        <view class="avatar-grid">
+          <view
+            wx:for="{{avatarOptions}}"
+            wx:key="*this"
+            class="avatar-item {{newMember.avatar === item ? 'selected' : ''}}"
+            data-avatar="{{item}}"
+            bindtap="selectAvatar"
+          >
+            <text>{{item}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="modal-actions">
+        <button class="btn-secondary" bindtap="hideAddForm">取消</button>
+        <button class="btn-primary" bindtap="addMember">添加</button>
+      </view>
+    </view>
+  </view>
+</view>

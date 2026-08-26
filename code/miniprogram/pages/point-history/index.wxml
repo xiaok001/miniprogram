@@ -1,0 +1,48 @@
+<view class="page-point-history">
+  <!-- 类型筛选 -->
+  <scroll-view class="filter-bar" scroll-x>
+    <view
+      wx:for="{{typeOptions}}"
+      wx:key="value"
+      class="filter-item {{typeFilter === item.value ? 'active' : ''}}"
+      data-type="{{item.value}}"
+      bindtap="changeFilter"
+    >
+      {{item.label}}
+    </view>
+  </scroll-view>
+
+  <!-- 记录列表 -->
+  <view class="record-list" wx:if="{{records.length > 0}}">
+    <view class="record-item" wx:for="{{records}}" wx:key="_id">
+      <view class="record-icon {{item.typeClass}}">
+        <text wx:if="{{item.type === 'task_reward'}}">⭐</text>
+        <text wx:elif="{{item.type === 'redemption'}}">🎁</text>
+        <text wx:elif="{{item.type === 'penalty'}}">⚠️</text>
+        <text wx:else>📝</text>
+      </view>
+      <view class="record-info">
+        <text class="record-desc">{{item.description}}</text>
+        <text class="record-time">{{item.createdAtFormatted}}</text>
+      </view>
+      <view class="record-amount">
+        <text class="{{item.amount >= 0 ? 'amount-add' : 'amount-minus'}}">
+          {{item.amount >= 0 ? '+' : ''}}{{item.amount}}
+        </text>
+        <text class="record-balance">余额 {{item.balance}}</text>
+      </view>
+    </view>
+  </view>
+
+  <empty-state wx:else icon="📒" text="暂无积分记录" />
+
+  <!-- 加载更多 -->
+  <view class="load-more" wx:if="{{hasMore && records.length > 0}}">
+    <text wx:if="{{isLoading}}">加载中...</text>
+    <text wx:else bindtap="loadMore">加载更多</text>
+  </view>
+
+  <view class="no-more" wx:if="{{!hasMore && records.length > 0}}">
+    <text>没有更多了</text>
+  </view>
+</view>

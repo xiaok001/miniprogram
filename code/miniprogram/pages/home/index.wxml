@@ -1,0 +1,108 @@
+<view class="page-home">
+  <!-- 加载中 -->
+  <view wx:if="{{isLoading}}" class="loading-container">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 未创建家庭 -->
+  <view wx:elif="{{needCreateFamily}}" class="welcome-container">
+    <text class="welcome-icon">🏠</text>
+    <text class="welcome-title">欢迎使用家庭成长积分</text>
+    <text class="welcome-desc">创建一个家庭，开始记录孩子的成长</text>
+    <button class="btn-primary welcome-btn" bindtap="goToCreateFamily">创建家庭</button>
+  </view>
+
+  <!-- 主界面 -->
+  <view wx:else class="main-content">
+    <!-- 顶部：成员切换器 -->
+    <view class="header">
+      <view class="header-top">
+        <member-switcher
+          members="{{members}}"
+          currentMemberId="{{currentMember._id}}"
+          bind:change="onMemberChange"
+        />
+      </view>
+    </view>
+
+    <!-- 积分展示区 -->
+    <view class="points-section">
+      <view class="member-greeting">
+        <text class="greeting-text">{{currentMember.name}}的成长空间</text>
+      </view>
+      <point-display
+        points="{{currentMember.points || 0}}"
+        weeklyAdd="{{weeklyPoints}}"
+        size="large"
+      />
+    </view>
+
+    <!-- 今日任务 -->
+    <view class="section">
+      <view class="section-header">
+        <text class="section-title">今日任务</text>
+        <text class="section-subtitle">{{completedCount}}/{{totalTasks}} 已完成</text>
+      </view>
+
+      <!-- 进度条 -->
+      <view class="progress-bar" wx:if="{{totalTasks > 0}}">
+        <view class="progress-bar-fill" style="width: {{totalTasks > 0 ? (completedCount / totalTasks * 100) : 0}}%"></view>
+      </view>
+
+      <!-- 任务列表 -->
+      <view class="task-list" wx:if="{{todayTasks.length > 0}}">
+        <task-card
+          wx:for="{{todayTasks}}"
+          wx:key="_id"
+          task="{{item}}"
+          confirmMode="{{isParent && item.status === 'submitted'}}"
+          bind:confirm="onConfirmTask"
+        />
+      </view>
+
+      <empty-state
+        wx:else
+        icon="📋"
+        text="还没有任务，去管理端添加吧"
+        showAction="{{isParent}}"
+        actionText="去添加"
+      />
+    </view>
+
+    <!-- 家庭成长榜预览 -->
+    <view class="section">
+      <view class="section-header">
+        <text class="section-title">🏆 家庭成长榜</text>
+        <text class="section-link" bindtap="goToRanking">查看全部 ></text>
+      </view>
+
+      <view class="ranking-preview" wx:if="{{rankingPreview.length > 0}}">
+        <view class="ranking-item" wx:for="{{rankingPreview}}" wx:key="memberId">
+          <text class="ranking-medal">{{index === 0 ? '🥇' : (index === 1 ? '🥈' : '🥉')}}</text>
+          <text class="ranking-name">{{item.name}}</text>
+          <text class="ranking-points">{{item.weeklyPoints}} 积分</text>
+        </view>
+      </view>
+
+      <view class="ranking-empty" wx:else>
+        <text class="text-muted">暂无排行数据</text>
+      </view>
+    </view>
+
+    <!-- 快捷入口 -->
+    <view class="quick-actions">
+      <view class="action-item" bindtap="goToShop">
+        <text class="action-icon">🎁</text>
+        <text class="action-text">奖励商城</text>
+      </view>
+      <view class="action-item" bindtap="goToPoints">
+        <text class="action-icon">📒</text>
+        <text class="action-text">积分明细</text>
+      </view>
+      <view class="action-item" bindtap="goToRedemptions">
+        <text class="action-icon">📋</text>
+        <text class="action-text">兑换记录</text>
+      </view>
+    </view>
+  </view>
+</view>

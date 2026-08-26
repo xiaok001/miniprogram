@@ -1,0 +1,89 @@
+.page-shop {
+  min-height: 100vh;
+  background: #F5F5F5;
+}
+
+.points-header {
+  background: linear-gradient(135deg, #FF7A59 0%, #FFD166 100%);
+  padding: 48rpx 32rpx;
+  text-align: center;
+  color: #FFFFFF;
+}
+
+.points-label {
+  font-size: 28rpx;
+  opacity: 0.9;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.points-value {
+  font-size: 72rpx;
+  font-weight: 700;
+}
+
+.reward-list {
+  padding: 24rpx;
+}
+
+.reward-card {
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 28rpx 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+
+.reward-icon {
+  width: 80rpx;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44rpx;
+  background: #FFF5F2;
+  border-radius: 16rpx;
+  margin-right: 20rpx;
+}
+
+.reward-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.reward-title {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #2D3436;
+  margin-bottom: 4rpx;
+}
+
+.reward-cost {
+  font-size: 26rpx;
+  color: #FF7A59;
+  font-weight: 600;
+}
+
+.reward-action {
+  margin-left: 16rpx;
+}
+
+.redeem-btn {
+  font-size: 26rpx;
+  padding: 12rpx 28rpx;
+  border-radius: 32rpx;
+  font-weight: 500;
+}
+
+.can-redeem {
+  background: #FF7A59;
+  color: #FFFFFF;
+}
+
+.cannot-redeem {
+  background: #F0F0F0;
+  color: #636E72;
+}

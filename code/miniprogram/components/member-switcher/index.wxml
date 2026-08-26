@@ -1,0 +1,28 @@
+<view class="switcher-container">
+  <!-- 当前成员显示 -->
+  <view class="current-member" bindtap="toggleDropdown">
+    <view class="avatar-small">
+      <text>{{currentMember.avatar || (currentMember.role === 'parent' ? '👨' : '👦')}}</text>
+    </view>
+    <text class="member-name">{{currentMember.name || '选择成员'}}</text>
+    <text class="dropdown-icon {{showDropdown ? 'open' : ''}}">▾</text>
+  </view>
+
+  <!-- 下拉列表 -->
+  <view class="dropdown-mask" wx:if="{{showDropdown}}" bindtap="closeDropdown"></view>
+  <view class="dropdown-list" wx:if="{{showDropdown}}">
+    <view
+      wx:for="{{members}}"
+      wx:key="_id"
+      class="dropdown-item {{item._id === currentMemberId ? 'active' : ''}}"
+      data-member="{{item}}"
+      bindtap="selectMember"
+    >
+      <view class="avatar-small">
+        <text>{{item.avatar || (item.role === 'parent' ? '👨' : '👦')}}</text>
+      </view>
+      <text class="dropdown-item-name">{{item.name}}</text>
+      <text class="dropdown-item-role">{{item.role === 'parent' ? '家长' : '孩子'}}</text>
+    </view>
+  </view>
+</view>

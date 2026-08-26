@@ -1,0 +1,81 @@
+<view class="page-manage-tasks">
+  <!-- 添加按钮 -->
+  <view class="add-btn-container">
+    <button class="btn-primary add-btn" bindtap="showAddTask">+ 添加任务</button>
+  </view>
+
+  <!-- 任务列表 -->
+  <view class="task-list" wx:if="{{tasks.length > 0}}">
+    <view class="task-item" wx:for="{{tasks}}" wx:key="_id">
+      <view class="task-icon">
+        <text>{{item.icon || '⭐'}}</text>
+      </view>
+      <view class="task-info">
+        <text class="task-title">{{item.title}}</text>
+        <view class="task-meta">
+          <text class="task-points">+{{item.points}} 积分</text>
+          <text class="task-freq">{{item.frequency === 'daily' ? '每天' : (item.frequency === 'weekly' ? '每周' : '一次性')}}</text>
+        </view>
+      </view>
+      <view class="task-toggle" data-task="{{item}}" bindtap="toggleTask">
+        <text class="toggle-text {{item.status === 'enabled' ? 'active' : 'inactive'}}">
+          {{item.status === 'enabled' ? '启用' : '禁用'}}
+        </text>
+      </view>
+    </view>
+  </view>
+
+  <empty-state wx:else icon="📋" text="还没有任务，点击上方按钮添加" />
+
+  <!-- 添加任务弹窗 -->
+  <view class="modal-mask" wx:if="{{showAddForm}}" bindtap="hideAddForm">
+    <view class="modal-content" catchtap="">
+      <text class="modal-title">添加任务</text>
+
+      <view class="form-group">
+        <text class="form-label">任务名称</text>
+        <input class="form-input" placeholder="如：整理房间" value="{{newTask.title}}" bindinput="onTitleInput" />
+      </view>
+
+      <view class="form-group">
+        <text class="form-label">积分奖励</text>
+        <input class="form-input" type="number" placeholder="10" value="{{newTask.points}}" bindinput="onPointsInput" />
+      </view>
+
+      <view class="form-group">
+        <text class="form-label">选择图标</text>
+        <view class="icon-grid">
+          <view
+            wx:for="{{iconOptions}}"
+            wx:key="*this"
+            class="icon-item {{newTask.icon === item ? 'selected' : ''}}"
+            data-icon="{{item}}"
+            bindtap="selectIcon"
+          >
+            <text>{{item}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="form-group">
+        <text class="form-label">任务频率</text>
+        <view class="freq-options">
+          <view
+            wx:for="{{frequencyOptions}}"
+            wx:key="value"
+            class="freq-item {{newTask.frequency === item.value ? 'selected' : ''}}"
+            data-freq="{{item.value}}"
+            bindtap="selectFrequency"
+          >
+            <text>{{item.label}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="modal-actions">
+        <button class="btn-secondary" bindtap="hideAddForm">取消</button>
+        <button class="btn-primary" bindtap="addTask">添加</button>
+      </view>
+    </view>
+  </view>
+</view>

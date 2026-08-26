@@ -1,0 +1,21 @@
+<view class="task-card {{task.status === 'confirmed' ? 'completed' : ''}}" bindtap="onTap">
+  <view class="task-icon">
+    <text>{{task.icon || '⭐'}}</text>
+  </view>
+  <view class="task-info">
+    <text class="task-title">{{task.title}}</text>
+    <text class="task-status" wx:if="{{task.status === 'submitted'}}">等待确认</text>
+  </view>
+  <view class="task-right">
+    <text class="task-points {{task.status === 'confirmed' ? 'points-earned' : ''}}">+{{task.points}}</text>
+    <view class="task-check" wx:if="{{task.status === 'confirmed'}}">
+      <text>✓</text>
+    </view>
+    <view class="task-pending" wx:elif="{{task.status === 'submitted'}}">
+      <text>⏳</text>
+    </view>
+    <button class="confirm-btn" wx:elif="{{confirmMode}}" catchtap="onConfirm">
+      确认
+    </button>
+  </view>
+</view>

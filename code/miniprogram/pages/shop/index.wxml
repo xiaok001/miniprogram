@@ -1,0 +1,33 @@
+<view class="page-shop">
+  <!-- 当前积分 -->
+  <view class="points-header">
+    <text class="points-label">当前积分</text>
+    <text class="points-value">{{currentMember.points || 0}}</text>
+  </view>
+
+  <!-- 奖励列表 -->
+  <view class="reward-list" wx:if="{{rewards.length > 0}}">
+    <view
+      class="reward-card"
+      wx:for="{{rewards}}"
+      wx:key="_id"
+      data-reward="{{item}}"
+      bindtap="onRedeem"
+    >
+      <view class="reward-icon">
+        <text>{{item.icon || '🎁'}}</text>
+      </view>
+      <view class="reward-info">
+        <text class="reward-title">{{item.title}}</text>
+        <text class="reward-cost">{{item.costPoints}} 积分</text>
+      </view>
+      <view class="reward-action">
+        <text class="redeem-btn {{currentMember.points >= item.costPoints ? 'can-redeem' : 'cannot-redeem'}}">
+          {{currentMember.points >= item.costPoints ? '兑换' : '积分不足'}}
+        </text>
+      </view>
+    </view>
+  </view>
+
+  <empty-state wx:else icon="🎁" text="暂无奖励，去管理端添加吧" />
+</view>

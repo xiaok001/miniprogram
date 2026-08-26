@@ -1,0 +1,99 @@
+<view class="page-manage-penalties">
+  <view class="action-buttons">
+    <button class="btn-primary" bindtap="showAddPenalty">+ 添加惩罚项</button>
+    <button class="btn-danger" bindtap="showTriggerPenalty">触发扣分</button>
+  </view>
+
+  <view class="section-title">惩罚项配置</view>
+
+  <view class="penalty-list" wx:if="{{penaltyItems.length > 0}}">
+    <view class="penalty-item" wx:for="{{penaltyItems}}" wx:key="_id">
+      <view class="penalty-icon">
+        <text>{{item.icon || '⚠️'}}</text>
+      </view>
+      <view class="penalty-info">
+        <text class="penalty-title">{{item.title}}</text>
+        <text class="penalty-points">-{{item.points}} 积分</text>
+      </view>
+      <view class="penalty-toggle" data-item="{{item}}" bindtap="toggleItem">
+        <text class="toggle-text {{item.status === 'enabled' ? 'active' : 'inactive'}}">
+          {{item.status === 'enabled' ? '启用' : '禁用'}}
+        </text>
+      </view>
+    </view>
+  </view>
+
+  <empty-state wx:else icon="⚠️" text="暂无惩罚项配置" />
+
+  <!-- 添加惩罚项弹窗 -->
+  <view class="modal-mask" wx:if="{{showAddForm}}" bindtap="hideAddForm">
+    <view class="modal-content" catchtap="">
+      <text class="modal-title">添加惩罚项</text>
+
+      <view class="form-group">
+        <text class="form-label">惩罚项名称</text>
+        <input class="form-input" placeholder="如：没按时睡觉" value="{{newItem.title}}" bindinput="onTitleInput" />
+      </view>
+
+      <view class="form-group">
+        <text class="form-label">扣分数量</text>
+        <input class="form-input" type="number" placeholder="10" value="{{newItem.points}}" bindinput="onPointsInput" />
+      </view>
+
+      <view class="form-group">
+        <text class="form-label">选择图标</text>
+        <view class="icon-grid">
+          <view
+            wx:for="{{iconOptions}}"
+            wx:key="*this"
+            class="icon-item {{newItem.icon === item ? 'selected' : ''}}"
+            data-icon="{{item}}"
+            bindtap="selectIcon"
+          >
+            <text>{{item}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="modal-actions">
+        <button class="btn-secondary" bindtap="hideAddForm">取消</button>
+        <button class="btn-primary" bindtap="addPenaltyItem">添加</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 触发扣分弹窗 -->
+  <view class="modal-mask" wx:if="{{showTriggerForm}}" bindtap="hideTriggerForm">
+    <view class="modal-content" catchtap="">
+      <text class="modal-title">触发惩罚扣分</text>
+
+      <view class="form-group">
+        <text class="form-label">选择孩子</text>
+        <picker mode="selector" range="{{childMembers}}" range-key="name" bindchange="selectPenaltyMember">
+          <view class="picker-display">
+            {{triggerData.memberId ? childMembers[0].name : '请选择'}}
+          </view>
+        </picker>
+      </view>
+
+      <view class="form-group">
+        <text class="form-label">选择惩罚项</text>
+        <picker mode="selector" range="{{penaltyItems}}" range-key="title" bindchange="selectPenaltyItem">
+          <view class="picker-display">
+            {{triggerData.penaltyItemId ? '已选择' : '请选择'}}
+          </view>
+        </picker>
+      </view>
+
+      <view class="form-group">
+        <text class="form-label">备注（可选）</text>
+        <input class="form-input" placeholder="补充说明" value="{{triggerData.description}}" bindinput="onTriggerDescInput" />
+      </view>
+
+      <view class="modal-actions">
+        <button class="btn-secondary" bindtap="hideTriggerForm">取消</button>
+        <button class="btn-danger" bindtap="triggerPenalty">确认扣分</button>
+      </view>
+    </view>
+  </view>
+</view>

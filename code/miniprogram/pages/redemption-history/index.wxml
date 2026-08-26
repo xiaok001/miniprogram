@@ -1,0 +1,46 @@
+<view class="page-redemption-history">
+  <!-- 状态筛选 -->
+  <scroll-view class="filter-bar" scroll-x>
+    <view
+      wx:for="{{statusOptions}}"
+      wx:key="value"
+      class="filter-item {{statusFilter === item.value ? 'active' : ''}}"
+      data-status="{{item.value}}"
+      bindtap="changeFilter"
+    >
+      {{item.label}}
+    </view>
+  </scroll-view>
+
+  <!-- 记录列表 -->
+  <view class="record-list" wx:if="{{records.length > 0}}">
+    <view class="record-item" wx:for="{{records}}" wx:key="_id">
+      <view class="record-icon">
+        <text>🎁</text>
+      </view>
+      <view class="record-info">
+        <text class="record-title">{{item.rewardTitleSnapshot}}</text>
+        <view class="record-meta">
+          <text class="record-time">{{item.createdAtFormatted}}</text>
+          <text class="record-status {{item.statusClass}}">{{item.statusLabel}}</text>
+        </view>
+      </view>
+      <view class="record-cost">
+        <text class="cost-value">-{{item.costPointsSnapshot}}</text>
+        <text class="cost-label">积分</text>
+      </view>
+    </view>
+  </view>
+
+  <empty-state wx:else icon="📋" text="暂无兑换记录" />
+
+  <!-- 加载更多 -->
+  <view class="load-more" wx:if="{{hasMore && records.length > 0}}">
+    <text wx:if="{{isLoading}}">加载中...</text>
+    <text wx:else bindtap="loadMore">加载更多</text>
+  </view>
+
+  <view class="no-more" wx:if="{{!hasMore && records.length > 0}}">
+    <text>没有更多了</text>
+  </view>
+</view>

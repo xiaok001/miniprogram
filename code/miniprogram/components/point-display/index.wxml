@@ -1,0 +1,6 @@
+<view class="point-display {{size}}">
+  <text class="point-icon">⭐</text>
+  <text class="point-value">{{points}}</text>
+  <text class="point-label">积分</text>
+  <text class="point-weekly" wx:if="{{weeklyAdd > 0}}">本周 +{{weeklyAdd}}</text>
+</view>

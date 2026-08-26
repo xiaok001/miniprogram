@@ -1,0 +1,25 @@
+<view class="page-manage">
+  <view wx:if="{{!isParent}}" class="no-permission">
+    <text class="no-permission-icon">🔒</text>
+    <text class="no-permission-text">仅家长可访问管理功能</text>
+  </view>
+
+  <view wx:else class="manage-menu">
+    <view
+      class="menu-item"
+      wx:for="{{menuItems}}"
+      wx:key="id"
+      data-item="{{item}}"
+      bindtap="onMenuTap"
+    >
+      <view class="menu-icon">
+        <text>{{item.icon}}</text>
+      </view>
+      <view class="menu-info">
+        <text class="menu-title">{{item.title}}</text>
+        <text class="menu-desc">{{item.desc}}</text>
+      </view>
+      <text class="menu-arrow">></text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,56 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/shop/index",
+    "pages/ranking/index",
+    "pages/manage/index",
+    "pages/manage-tasks/index",
+    "pages/manage-rewards/index",
+    "pages/manage-penalties/index",
+    "pages/manage-members/index",
+    "pages/point-history/index",
+    "pages/redemption-history/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#FF7A59",
+    "navigationBarTitleText": "家庭成长积分",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F5F5F5"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#FF7A59",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页",
+        "iconPath": "images/icons/home.svg",
+        "selectedIconPath": "images/icons/home.svg"
+      },
+      {
+        "pagePath": "pages/shop/index",
+        "text": "奖励商城",
+        "iconPath": "images/icons/gift.svg",
+        "selectedIconPath": "images/icons/gift.svg"
+      },
+      {
+        "pagePath": "pages/ranking/index",
+        "text": "家庭榜",
+        "iconPath": "images/icons/trophy.svg",
+        "selectedIconPath": "images/icons/trophy.svg"
+      },
+      {
+        "pagePath": "pages/manage/index",
+        "text": "管理",
+        "iconPath": "images/icons/settings.svg",
+        "selectedIconPath": "images/icons/settings.svg"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "cloud": true,
+  "style": "v2"
+}
