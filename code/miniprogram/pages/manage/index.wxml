@@ -1,5 +1,11 @@
 <view class="page-manage">
-  <view wx:if="{{!isParent}}" class="no-permission">
+  <view wx:if="{{!isLoggedIn}}" class="no-permission">
+    <text class="no-permission-icon">🏠</text>
+    <text class="no-permission-text">您还没有创建家庭</text>
+    <button class="btn-primary" style="margin-top: 30rpx;" bindtap="goToCreateFamily">创建家庭</button>
+  </view>
+
+  <view wx:elif="{{!isParent}}" class="no-permission">
     <text class="no-permission-icon">🔒</text>
     <text class="no-permission-text">仅家长可访问管理功能</text>
   </view>

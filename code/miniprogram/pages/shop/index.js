@@ -38,7 +38,7 @@ Page({
       const rewardResult = await getRewards(app.globalData.familyId);
 
       this.setData({
-        rewards: rewardResult.success ? rewardResult.rewards : [],
+        rewards: rewardResult.success ? rewardResult.rewards.filter(r => r.status === 'enabled') : [],
         currentMember,
         isLoading: false
       });
@@ -73,6 +73,7 @@ Page({
         app.globalData.familyId
       );
 
+      hideLoading();
       if (result.success) {
         showSuccess('兑换成功');
         this.setData({ 'currentMember.points': result.newBalance });
@@ -80,9 +81,8 @@ Page({
         showToast(result.error || '兑换失败');
       }
     } catch (err) {
+      hideLoading();
       showToast('兑换失败');
     }
-
-    hideLoading();
   }
 });

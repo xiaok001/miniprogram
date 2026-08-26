@@ -1,6 +1,6 @@
 const app = getApp();
 const { showLoading, hideLoading, showToast, showSuccess } = require('../../utils/util');
-const { getFamilyMembers } = require('../../utils/db');
+const { getFamilyMembers, addMember } = require('../../utils/db');
 
 Page({
   data: {
@@ -8,6 +8,8 @@ Page({
     familyName: '',
     members: [],
     isLoading: true,
+    needCreateFamily: false,
+    familyNameInput: '',
     showAddForm: false,
     newMember: {
       name: '',
@@ -16,15 +18,62 @@ Page({
     avatarOptions: ['👦', '👧', '🧒', '👶', '🦸', '🦹', '🧙', '🧚', '🤴', '👸', '🧑‍🎓', '🧑‍🚀']
   },
 
-  onLoad() {
-    this.setData({
-      familyId: app.globalData.familyId,
-      familyName: app.globalData.familyName
-    });
+  onLoad(options) {
+    if (options.action === 'create' || !app.globalData.familyId) {
+      this.setData({ needCreateFamily: true, isLoading: false });
+    } else {
+      this.setData({
+        familyId: app.globalData.familyId,
+        familyName: app.globalData.familyName
+      });
+    }
   },
 
   onShow() {
-    this.loadMembers();
+    if (!this.data.needCreateFamily && this.data.familyId) {
+      this.loadMembers();
+    }
+  },
+
+  onFamilyNameInput(e) {
+    this.setData({ familyNameInput: e.detail.value });
+  },
+
+  async createFamily() {
+    const familyName = this.data.familyNameInput.trim() || '我的家庭';
+    showLoading('创建中...');
+
+    try {
+      const { result } = await wx.cloud.callFunction({
+        name: 'handleAuth',
+        data: { action: 'createFamily', familyName }
+      });
+
+      hideLoading();
+      if (result.success) {
+        app.globalData.familyId = result.familyId;
+        app.globalData.familyName = result.familyName;
+        app.globalData.openid = result.openid || app.globalData.openid;
+        app.globalData.selfMemberId = result.memberId;
+        app.globalData.selfMemberRole = result.role;
+        app.globalData.currentMemberId = result.memberId;
+        app.globalData.currentMemberName = result.memberName;
+        app.globalData.currentMemberRole = result.role;
+
+        showSuccess('创建成功');
+        this.setData({
+          needCreateFamily: false,
+          familyId: result.familyId,
+          familyName: result.familyName
+        });
+        this.loadMembers();
+      } else {
+        showToast(result.error || '创建失败');
+      }
+    } catch (err) {
+      hideLoading();
+      showToast('创建失败');
+    }
   },
 
   async loadMembers() {
@@ -37,6 +86,7 @@ Page({
         this.setData({ members: result.members });
       }
     } catch (err) {
+      hideLoading();
       showToast('加载失败');
     }
 
@@ -50,6 +100,8 @@ Page({
       newMember: { name: '', avatar: '👦' }
     });
   },
+
+  noop() {},
 
   hideAddForm() {
     this.setData({ showAddForm: false });
@@ -74,16 +126,9 @@ Page({
 
     showLoading('添加中...');
     try {
-      const { result } = await wx.cloud.callFunction({
-        name: 'handleMembers',
-        data: {
-          action: 'add',
-          familyId,
-          name: newMember.name,
-          avatar: newMember.avatar
-        }
-      });
+      const result = await addMember(familyId, newMember.name, newMember.avatar);
 
+      hideLoading();
       if (result.success) {
         showSuccess('已添加');
         this.setData({ showAddForm: false });
@@ -92,9 +137,9 @@ Page({
         showToast(result.error || '添加失败');
       }
     } catch (err) {
+      hideLoading();
       showToast('添加失败');
     }
-    hideLoading();
   },
 
   async generateInviteCode(e) {
@@ -103,13 +148,14 @@ Page({
     showLoading('生成中...');
     try {
       const { result } = await wx.cloud.callFunction({
-        name: 'handleMembers',
+        name: 'handleAuth',
         data: {
           action: 'generateInviteCode',
           memberId: member._id
         }
       });
 
+      hideLoading();
       if (result.success) {
         wx.showModal({
           title: '绑定邀请码',
@@ -129,8 +175,8 @@ Page({
         showToast(result.error || '生成失败');
       }
     } catch (err) {
+      hideLoading();
       showToast('生成失败');
     }
-    hideLoading();
   }
 });

@@ -27,26 +27,26 @@
       {
         "pagePath": "pages/home/index",
         "text": "首页",
-        "iconPath": "images/icons/home.svg",
-        "selectedIconPath": "images/icons/home.svg"
+        "iconPath": "images/icons/home_gray.png",
+        "selectedIconPath": "images/icons/home_active.png"
       },
       {
         "pagePath": "pages/shop/index",
         "text": "奖励商城",
-        "iconPath": "images/icons/gift.svg",
-        "selectedIconPath": "images/icons/gift.svg"
+        "iconPath": "images/icons/gift_gray.png",
+        "selectedIconPath": "images/icons/gift_active.png"
       },
       {
         "pagePath": "pages/ranking/index",
         "text": "家庭榜",
-        "iconPath": "images/icons/trophy.svg",
-        "selectedIconPath": "images/icons/trophy.svg"
+        "iconPath": "images/icons/trophy_gray.png",
+        "selectedIconPath": "images/icons/trophy_active.png"
       },
       {
         "pagePath": "pages/manage/index",
         "text": "管理",
-        "iconPath": "images/icons/settings.svg",
-        "selectedIconPath": "images/icons/settings.svg"
+        "iconPath": "images/icons/settings_gray.png",
+        "selectedIconPath": "images/icons/settings_active.png"
       }
     ]
   },

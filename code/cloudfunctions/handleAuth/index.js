@@ -15,6 +15,8 @@ exports.main = async (event, context) => {
       return await createFamily(openid, event.familyName);
     case 'joinFamily':
       return await joinFamily(openid, event.inviteCode);
+    case 'generateInviteCode':
+      return await generateInviteCode(openid, event.memberId);
     default:
       return { success: false, error: '未知操作' };
   }
@@ -96,7 +98,6 @@ async function getMyInfo(openid) {
  */
 async function createFamily(openid, familyName) {
   try {
-    // 检查是否已有家庭
     const { data: existing } = await db.collection('members')
       .where({ wechatOpenId: openid, status: 'active' })
       .get();
@@ -105,7 +106,6 @@ async function createFamily(openid, familyName) {
       return { success: false, error: '您已属于一个家庭' };
     }
 
-    // 创建家庭
     const familyResult = await db.collection('families').add({
       data: {
         name: familyName || '我的家庭',
@@ -116,8 +116,7 @@ async function createFamily(openid, familyName) {
 
     const familyId = familyResult._id;
 
-    // 创建家长成员记录
-    await db.collection('members').add({
+    const memberResult = await db.collection('members').add({
       data: {
         familyId,
         name: '家长',
@@ -131,7 +130,15 @@ async function createFamily(openid, familyName) {
       }
     });
 
-    return { success: true, familyId };
+    return {
+      success: true,
+      familyId,
+      familyName: familyName || '我的家庭',
+      memberId: memberResult._id,
+      memberName: '家长',
+      role: 'parent',
+      openid
+    };
   } catch (err) {
     return { success: false, error: err.message };
   }
@@ -143,4 +150,27 @@ async function createFamily(openid, familyName) {
 async function joinFamily(openid, inviteCode) {
   // TODO: 邀请码绑定流程，MVP 后期实现
   return { success: false, error: '邀请码功能开发中' };
+}
+
+/**
+ * 生成绑定邀请码（短时效）
+ */
+async function generateInviteCode(openid, memberId) {
+  try {
+    const code = Math.random().toString(36).substring(2, 8).toUpperCase();
+    const expireAt = Date.now() + 10 * 60 * 1000;
+
+    await db.collection('members')
+      .doc(memberId)
+      .update({
+        data: {
+          inviteCode: code,
+          inviteCodeExpireAt: expireAt
+        }
+      });
+
+    return { success: true, code, expireAt };
+  } catch (err) {
+    return { success: false, error: err.message };
+  }
 }

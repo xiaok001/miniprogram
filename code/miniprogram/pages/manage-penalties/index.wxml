@@ -27,7 +27,7 @@
 
   <!-- 添加惩罚项弹窗 -->
   <view class="modal-mask" wx:if="{{showAddForm}}" bindtap="hideAddForm">
-    <view class="modal-content" catchtap="">
+    <view class="modal-content" catchtap="noop">
       <text class="modal-title">添加惩罚项</text>
 
       <view class="form-group">
@@ -64,7 +64,7 @@
 
   <!-- 触发扣分弹窗 -->
   <view class="modal-mask" wx:if="{{showTriggerForm}}" bindtap="hideTriggerForm">
-    <view class="modal-content" catchtap="">
+    <view class="modal-content" catchtap="noop">
       <text class="modal-title">触发惩罚扣分</text>
 
       <view class="form-group">

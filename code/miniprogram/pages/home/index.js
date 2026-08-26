@@ -32,6 +32,8 @@ Page({
   onShow() {
     if (this.data.isLoggedIn && app.globalData.familyId) {
       this.loadData();
+    } else if (!this.data.isLoggedIn) {
+      this.initApp();
     }
   },
 

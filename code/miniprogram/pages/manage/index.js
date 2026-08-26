@@ -4,6 +4,7 @@ const { showToast } = require('../../utils/util');
 
 Page({
   data: {
+    isLoggedIn: false,
     isParent: false,
     menuItems: [
       { id: 'tasks', icon: '📋', title: '任务配置', desc: '管理孩子的任务', url: '/pages/manage-tasks/index' },
@@ -14,7 +15,14 @@ Page({
   },
 
   onShow() {
-    this.setData({ isParent: isParent(app) });
+    this.setData({
+      isLoggedIn: !!app.globalData.familyId,
+      isParent: isParent(app)
+    });
+  },
+
+  goToCreateFamily() {
+    wx.navigateTo({ url: '/pages/manage-members/index?action=create' });
   },
 
   onMenuTap(e) {

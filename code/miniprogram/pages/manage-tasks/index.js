@@ -1,5 +1,6 @@
 const app = getApp();
 const { showLoading, hideLoading, showToast, showSuccess, showConfirm } = require('../../utils/util');
+const { listTasks, addTask, toggleTask } = require('../../utils/db');
 
 Page({
   data: {
@@ -34,15 +35,13 @@ Page({
     showLoading();
 
     try {
-      const { result } = await wx.cloud.callFunction({
-        name: 'handleTasks',
-        data: { action: 'list', familyId: this.data.familyId }
-      });
+      const result = await listTasks(this.data.familyId);
 
       if (result.success) {
         this.setData({ tasks: result.tasks });
       }
     } catch (err) {
+      hideLoading();
       showToast('加载失败');
     }
 
@@ -56,6 +55,8 @@ Page({
       newTask: { title: '', points: 10, icon: '⭐', frequency: 'daily' }
     });
   },
+
+  noop() {},
 
   hideAddForm() {
     this.setData({ showAddForm: false });
@@ -94,18 +95,14 @@ Page({
 
     showLoading('添加中...');
     try {
-      const { result } = await wx.cloud.callFunction({
-        name: 'handleTasks',
-        data: {
-          action: 'add',
-          familyId,
-          title: newTask.title,
-          points: newTask.points,
-          icon: newTask.icon,
-          frequency: newTask.frequency
-        }
+      const result = await addTask(familyId, {
+        title: newTask.title,
+        points: newTask.points,
+        icon: newTask.icon,
+        frequency: newTask.frequency
       });
 
+      hideLoading();
       if (result.success) {
         showSuccess('已添加');
         this.setData({ showAddForm: false });
@@ -114,9 +111,9 @@ Page({
         showToast(result.error || '添加失败');
       }
     } catch (err) {
+      hideLoading();
       showToast('添加失败');
     }
-    hideLoading();
   },
 
   async toggleTask(e) {
@@ -124,15 +121,7 @@ Page({
     const newStatus = task.status === 'enabled' ? 'disabled' : 'enabled';
 
     try {
-      const { result } = await wx.cloud.callFunction({
-        name: 'handleTasks',
-        data: {
-          action: 'toggle',
-          familyId: this.data.familyId,
-          taskId: task._id,
-          status: newStatus
-        }
-      });
+      const result = await toggleTask(task._id, newStatus, this.data.familyId);
 
       if (result.success) {
         await this.loadTasks();

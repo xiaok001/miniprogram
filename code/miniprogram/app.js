@@ -24,6 +24,7 @@ App({
       return;
     }
     wx.cloud.init({
+      env: 'cloud1-1g7bj1587ac5a8b5',
       traceUser: true
     });
   }

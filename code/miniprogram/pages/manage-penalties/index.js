@@ -1,6 +1,6 @@
 const app = getApp();
 const { showLoading, hideLoading, showToast, showSuccess, showConfirm } = require('../../utils/util');
-const { getFamilyMembers } = require('../../utils/db');
+const { getFamilyMembers, listPenaltyItems, addPenaltyItem, togglePenaltyItem } = require('../../utils/db');
 
 Page({
   data: {
@@ -42,6 +42,7 @@ Page({
         this.loadMembers()
       ]);
     } catch (err) {
+      hideLoading();
       showToast('加载失败');
     }
 
@@ -51,10 +52,7 @@ Page({
 
   async loadPenaltyItems() {
     try {
-      const { result } = await wx.cloud.callFunction({
-        name: 'handlePenaltyItems',
-        data: { action: 'list', familyId: this.data.familyId }
-      });
+      const result = await listPenaltyItems(this.data.familyId);
 
       if (result.success) {
         this.setData({ penaltyItems: result.items });
@@ -85,6 +83,8 @@ Page({
       newItem: { title: '', points: 10, icon: '⚠️' }
     });
   },
+
+  noop() {},
 
   hideAddForm() {
     this.setData({ showAddForm: false });
@@ -151,17 +151,13 @@ Page({
 
     showLoading('添加中...');
     try {
-      const { result } = await wx.cloud.callFunction({
-        name: 'handlePenaltyItems',
-        data: {
-          action: 'add',
-          familyId,
-          title: newItem.title,
-          points: newItem.points,
-          icon: newItem.icon
-        }
+      const result = await addPenaltyItem(familyId, {
+        title: newItem.title,
+        points: newItem.points,
+        icon: newItem.icon
       });
 
+      hideLoading();
       if (result.success) {
         showSuccess('已添加');
         this.setData({ showAddForm: false });
@@ -170,9 +166,9 @@ Page({
         showToast(result.error || '添加失败');
       }
     } catch (err) {
+      hideLoading();
       showToast('添加失败');
     }
-    hideLoading();
   },
 
   async triggerPenalty() {
@@ -199,6 +195,7 @@ Page({
         }
       });
 
+      hideLoading();
       if (result.success) {
         showSuccess('已扣分');
         this.setData({ showTriggerForm: false });
@@ -206,9 +203,9 @@ Page({
         showToast(result.error || '操作失败');
       }
     } catch (err) {
+      hideLoading();
       showToast('操作失败');
     }
-    hideLoading();
   },
 
   async toggleItem(e) {
@@ -216,15 +213,7 @@ Page({
     const newStatus = item.status === 'enabled' ? 'disabled' : 'enabled';
 
     try {
-      const { result } = await wx.cloud.callFunction({
-        name: 'handlePenaltyItems',
-        data: {
-          action: 'toggle',
-          familyId: this.data.familyId,
-          itemId: item._id,
-          status: newStatus
-        }
-      });
+      const result = await togglePenaltyItem(item._id, newStatus, this.data.familyId);
 
       if (result.success) {
         await this.loadPenaltyItems();

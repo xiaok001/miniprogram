@@ -1,5 +1,6 @@
 const app = getApp();
 const { showLoading, hideLoading, showToast, showSuccess } = require('../../utils/util');
+const { getRewards, addReward, toggleReward } = require('../../utils/db');
 
 Page({
   data: {
@@ -28,15 +29,13 @@ Page({
     showLoading();
 
     try {
-      const { result } = await wx.cloud.callFunction({
-        name: 'handleRewards',
-        data: { action: 'list', familyId: this.data.familyId }
-      });
+      const result = await getRewards(this.data.familyId);
 
       if (result.success) {
         this.setData({ rewards: result.rewards });
       }
     } catch (err) {
+      hideLoading();
       showToast('加载失败');
     }
 
@@ -50,6 +49,8 @@ Page({
       newReward: { title: '', costPoints: 30, icon: '🎁' }
     });
   },
+
+  noop() {},
 
   hideAddForm() {
     this.setData({ showAddForm: false });
@@ -83,17 +84,13 @@ Page({
 
     showLoading('添加中...');
     try {
-      const { result } = await wx.cloud.callFunction({
-        name: 'handleRewards',
-        data: {
-          action: 'add',
-          familyId,
-          title: newReward.title,
-          costPoints: newReward.costPoints,
-          icon: newReward.icon
-        }
+      const result = await addReward(familyId, {
+        title: newReward.title,
+        costPoints: newReward.costPoints,
+        icon: newReward.icon
       });
 
+      hideLoading();
       if (result.success) {
         showSuccess('已添加');
         this.setData({ showAddForm: false });
@@ -102,9 +99,9 @@ Page({
         showToast(result.error || '添加失败');
       }
     } catch (err) {
+      hideLoading();
       showToast('添加失败');
     }
-    hideLoading();
   },
 
   async toggleReward(e) {
@@ -112,15 +109,7 @@ Page({
     const newStatus = reward.status === 'enabled' ? 'disabled' : 'enabled';
 
     try {
-      const { result } = await wx.cloud.callFunction({
-        name: 'handleRewards',
-        data: {
-          action: 'toggle',
-          familyId: this.data.familyId,
-          rewardId: reward._id,
-          status: newStatus
-        }
-      });
+      const result = await toggleReward(reward._id, newStatus, this.data.familyId);
 
       if (result.success) {
         await this.loadRewards();
