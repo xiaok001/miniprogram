@@ -47,6 +47,7 @@ Page({
         return;
       }
       session.touch();
+      this.updateTabBar();
       this.loadData();
     } else if (!this.data.isLoggedIn) {
       this.initApp();
@@ -71,6 +72,7 @@ Page({
           isParent: app.globalData.selfMemberRole === 'parent' || app.globalData.selfMemberRole === 'grandparent',
           isLoading: false
         });
+        this.updateTabBar();
         await this.loadData();
         return;
       }
@@ -93,6 +95,9 @@ Page({
         isLoading: false
       });
 
+      // 更新 tabBar 文字
+      this.updateTabBar();
+
       // 登录成功但没有有效会话 → 跳转身份选择页
       if (!session.getSession() || session.checkExpired()) {
         session.goToPicker();
@@ -105,6 +110,15 @@ Page({
       this.setData({ isLoading: false });
       showToast('加载失败，请重试');
     }
+  },
+
+  // 根据角色更新 tabBar 文字
+  updateTabBar() {
+    const isChild = app.globalData.selfMemberRole === 'child';
+    wx.setTabBarItem({
+      index: 3,
+      text: isChild ? '我的' : '管理'
+    });
   },
 
   async loadData() {
@@ -277,6 +291,9 @@ Page({
 
         // 写入会话
         session.login(result.memberId, result.familyId);
+
+        // 更新 tabBar 文字
+        this.updateTabBar();
 
         showToast('加入成功');
         this.setData({
