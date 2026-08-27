@@ -24,6 +24,35 @@ async function verifyParent(openid, familyId) {
 }
 
 /**
+ * 校验操作目标：家长只能操作孩子，不能对另一个家长触发惩罚
+ */
+async function validateTargetMember(openid, familyId, targetMemberId) {
+  const { data: operatorMembers } = await db.collection('members')
+    .where({ wechatOpenId: openid, familyId, status: 'active' })
+    .get();
+
+  if (operatorMembers.length === 0) return { valid: false, error: '无权限' };
+
+  const operator = operatorMembers[0];
+
+  const { data: targetMembers } = await db.collection('members')
+    .where({ _id: targetMemberId, familyId, status: 'active' })
+    .get();
+
+  if (targetMembers.length === 0) return { valid: false, error: '目标成员不存在' };
+
+  const target = targetMembers[0];
+
+  if ((operator.role === 'parent' || operator.role === 'grandparent')
+    && (target.role === 'parent' || target.role === 'grandparent')
+    && operator._id !== targetMemberId) {
+    return { valid: false, error: '不能对其他家长触发惩罚' };
+  }
+
+  return { valid: true, operator, target };
+}
+
+/**
  * 家长触发惩罚扣分
  */
 async function triggerPenalty(openid, event) {
@@ -32,6 +61,10 @@ async function triggerPenalty(openid, event) {
 
     const parent = await verifyParent(openid, familyId);
     if (!parent) return { success: false, error: '无权限：惩罚只能由家长触发' };
+
+    // 校验目标成员：不能对另一个家长触发惩罚
+    const validation = await validateTargetMember(openid, familyId, memberId);
+    if (!validation.valid) return { success: false, error: validation.error };
 
     // 获取惩罚项
     const { data: penaltyItems } = await db.collection('penalty_items')

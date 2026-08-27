@@ -27,31 +27,51 @@ async function verifyParent(openid, familyId) {
 }
 
 /**
+ * 校验操作目标：家长只能操作自己或孩子，不能冒充另一个家长
+ */
+async function validateTargetMember(openid, familyId, targetMemberId) {
+  // 查询当前 openid 对应的成员
+  const { data: operatorMembers } = await db.collection('members')
+    .where({ wechatOpenId: openid, familyId, status: 'active' })
+    .get();
+
+  if (operatorMembers.length === 0) return { valid: false, error: '无权限' };
+
+  const operator = operatorMembers[0];
+
+  // 查询目标成员
+  const { data: targetMembers } = await db.collection('members')
+    .where({ _id: targetMemberId, familyId, status: 'active' })
+    .get();
+
+  if (targetMembers.length === 0) return { valid: false, error: '目标成员不存在' };
+
+  const target = targetMembers[0];
+
+  // 如果操作者是家长/长辈，目标也是家长/长辈，且不是自己 → 拒绝
+  if ((operator.role === 'parent' || operator.role === 'grandparent')
+    && (target.role === 'parent' || target.role === 'grandparent')
+    && operator._id !== targetMemberId) {
+    return { valid: false, error: '不能代替其他家长操作' };
+  }
+
+  return { valid: true, operator, target };
+}
+
+/**
  * 提交任务完成（孩子或代操作家长）
  */
 async function submitTask(openid, event) {
   try {
     const { familyId, memberId, taskId, date } = event;
 
-    // 检查操作者身份
-    const { data: operatorMembers } = await db.collection('members')
-      .where({ wechatOpenId: openid, familyId, status: 'active' })
-      .get();
-
-    if (operatorMembers.length === 0) {
-      return { success: false, error: '无权限' };
+    // 校验操作者身份 + 防止家长冒充另一个家长
+    const validation = await validateTargetMember(openid, familyId, memberId);
+    if (!validation.valid) {
+      return { success: false, error: validation.error };
     }
 
-    const operator = operatorMembers[0];
-
-    // 校验 currentMemberId 属于同一家庭
-    const { data: targetMembers } = await db.collection('members')
-      .where({ _id: memberId, familyId, status: 'active' })
-      .get();
-
-    if (targetMembers.length === 0) {
-      return { success: false, error: '成员不存在' };
-    }
+    const operator = validation.operator;
 
     // 并发校验：检查同日同任务是否已有记录
     const { data: existing } = await db.collection('task_records')

@@ -26,22 +26,48 @@ async function verifyParent(openid, familyId) {
 }
 
 /**
+ * 校验操作目标：家长只能操作自己或孩子，不能冒充另一个家长
+ */
+async function validateTargetMember(openid, familyId, targetMemberId) {
+  const { data: operatorMembers } = await db.collection('members')
+    .where({ wechatOpenId: openid, familyId, status: 'active' })
+    .get();
+
+  if (operatorMembers.length === 0) return { valid: false, error: '无权限' };
+
+  const operator = operatorMembers[0];
+
+  const { data: targetMembers } = await db.collection('members')
+    .where({ _id: targetMemberId, familyId, status: 'active' })
+    .get();
+
+  if (targetMembers.length === 0) return { valid: false, error: '目标成员不存在' };
+
+  const target = targetMembers[0];
+
+  if ((operator.role === 'parent' || operator.role === 'grandparent')
+    && (target.role === 'parent' || target.role === 'grandparent')
+    && operator._id !== targetMemberId) {
+    return { valid: false, error: '不能代替其他家长操作' };
+  }
+
+  return { valid: true, operator, target };
+}
+
+/**
  * 兑换奖励
  */
 async function redeemReward(openid, event) {
   try {
     const { memberId, rewardId, familyId } = event;
 
-    // 获取操作者信息
-    const { data: operatorMembers } = await db.collection('members')
-      .where({ wechatOpenId: openid, familyId, status: 'active' })
-      .get();
-
-    if (operatorMembers.length === 0) {
-      return { success: false, error: '无权限' };
+    // 校验操作者身份 + 防止家长冒充另一个家长
+    const validation = await validateTargetMember(openid, familyId, memberId);
+    if (!validation.valid) {
+      return { success: false, error: validation.error };
     }
 
-    const operator = operatorMembers[0];
+    const operator = validation.operator;
 
     // 获取奖励信息
     const { data: rewards } = await db.collection('rewards')

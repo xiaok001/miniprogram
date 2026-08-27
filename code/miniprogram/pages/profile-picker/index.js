@@ -32,7 +32,14 @@ Page({
     try {
       const result = await getFamilyMembers(app.globalData.familyId);
       if (result.success) {
-        this.setData({ members: result.members });
+        // 个人设备场景：家长只能切换到孩子，不能切换成另一个家长
+        const selfRole = app.globalData.selfMemberRole;
+        if (selfRole === 'parent' || selfRole === 'grandparent') {
+          const children = result.members.filter(m => m.role === 'child');
+          this.setData({ members: children });
+        } else {
+          this.setData({ members: result.members });
+        }
       }
     } catch (err) {
       console.error('加载成员失败:', err);
