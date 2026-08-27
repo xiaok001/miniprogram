@@ -1,6 +1,7 @@
 const app = getApp();
 const { isParent } = require('../../utils/auth');
-const { showToast } = require('../../utils/util');
+const { showToast, showLoading, hideLoading, showConfirm } = require('../../utils/util');
+const { clearAllCache } = require('../../utils/db');
 
 Page({
   data: {
@@ -34,5 +35,65 @@ Page({
     }
 
     wx.navigateTo({ url: item.url });
+  },
+
+  async onClearData() {
+    const confirmed = await showConfirm(
+      '确定要清除所有测试数据吗？此操作不可恢复！',
+      '⚠️ 危险操作'
+    );
+    if (!confirmed) return;
+
+    const doubleConfirm = await showConfirm(
+      '再次确认：将删除所有家庭、成员、任务、奖励、积分记录等全部数据',
+      '最终确认'
+    );
+    if (!doubleConfirm) return;
+
+    showLoading('清除中...');
+    try {
+      const { result } = await wx.cloud.callFunction({ name: 'clearAllData' });
+      hideLoading();
+
+      if (result.success) {
+        const summary = Object.entries(result.results)
+          .map(([name, r]) => `${name}: ${r.success ? r.deleted + '条' : '失败'}`)
+          .join('\n');
+
+        wx.showModal({
+          title: '清除完成',
+          content: summary,
+          showCancel: false,
+          success: () => {
+            // 清除所有本地缓存
+            clearAllCache();
+
+            // 重置全局状态
+            app.globalData.familyId = '';
+            app.globalData.familyName = '';
+            app.globalData.selfMemberId = '';
+            app.globalData.selfMemberName = '';
+            app.globalData.selfMemberRole = '';
+            app.globalData.currentMemberId = '';
+            app.globalData.currentMemberName = '';
+            app.globalData.currentMemberRole = '';
+            app.globalData.children = [];
+
+            // 重置当前页面状态
+            this.setData({
+              isLoggedIn: false,
+              isParent: false
+            });
+
+            wx.reLaunch({ url: '/pages/home/index' });
+          }
+        });
+      } else {
+        showToast('清除失败');
+      }
+    } catch (err) {
+      hideLoading();
+      showToast('清除失败');
+    }
   }
 });

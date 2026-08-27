@@ -41,13 +41,106 @@
 .welcome-desc {
   font-size: 28rpx;
   color: #636E72;
-  margin-bottom: 60rpx;
+  margin-bottom: 40rpx;
 }
 
 .welcome-btn {
   width: 100%;
   padding: 24rpx;
   font-size: 32rpx;
+}
+
+.join-section {
+  width: 100%;
+  margin-top: 32rpx;
+  text-align: center;
+}
+
+.join-divider {
+  font-size: 26rpx;
+  color: #636E72;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2rpx solid #FF7A59;
+  color: #FF7A59;
+  border-radius: 40rpx;
+}
+
+.btn-outline::after {
+  border: none;
+}
+
+.invite-code-input {
+  text-align: center;
+  font-size: 40rpx;
+  letter-spacing: 12rpx;
+  font-weight: 600;
+}
+
+/* 弹窗 */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: flex-end;
+  z-index: 1000;
+}
+
+.modal-content {
+  width: 100%;
+  background: #FFFFFF;
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 40rpx 32rpx;
+  padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+}
+
+.modal-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #2D3436;
+  display: block;
+  margin-bottom: 32rpx;
+  text-align: center;
+}
+
+.form-group {
+  margin-bottom: 28rpx;
+}
+
+.form-label {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #2D3436;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.form-input {
+  width: 100%;
+  height: 80rpx;
+  background: #F5F5F5;
+  border-radius: 12rpx;
+  padding: 0 20rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 24rpx;
+  margin-top: 32rpx;
+}
+
+.modal-actions button {
+  flex: 1;
 }
 
 /* 头部 */
@@ -60,6 +153,52 @@
 .header-top {
   display: flex;
   justify-content: flex-end;
+}
+
+/* 添加孩子引导卡片 */
+.guide-card {
+  display: flex;
+  align-items: center;
+  margin: 24rpx 24rpx 0;
+  padding: 28rpx 24rpx;
+  background: linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%);
+  border: 2rpx solid #FFB74D;
+  border-radius: 20rpx;
+  animation: guide-pulse 2s ease-in-out infinite;
+}
+
+@keyframes guide-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 152, 0, 0.3); }
+  50% { box-shadow: 0 0 0 12rpx rgba(255, 152, 0, 0); }
+}
+
+.guide-icon {
+  font-size: 56rpx;
+  margin-right: 20rpx;
+}
+
+.guide-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.guide-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #E65100;
+  margin-bottom: 4rpx;
+}
+
+.guide-desc {
+  font-size: 24rpx;
+  color: #BF360C;
+}
+
+.guide-arrow {
+  font-size: 32rpx;
+  color: #FF9800;
+  font-weight: bold;
 }
 
 /* 积分展示区 */

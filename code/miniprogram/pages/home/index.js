@@ -13,6 +13,7 @@ Page({
     // 当前成员信息
     currentMember: null,
     members: [],
+    hasChildren: false,
     // 今日任务
     todayTasks: [],
     completedCount: 0,
@@ -22,7 +23,10 @@ Page({
     // 排行榜预览
     rankingPreview: [],
     // 是否为家长
-    isParent: false
+    isParent: false,
+    // 邀请码加入
+    showJoinForm: false,
+    inviteCode: ''
   },
 
   onLoad() {
@@ -39,6 +43,19 @@ Page({
 
   async initApp() {
     try {
+      // 如果 globalData 已有家庭信息（刚创建完家庭），直接使用，无需再查云端
+      if (app.globalData.familyId && app.globalData.selfMemberRole) {
+        this.setData({
+          isLoggedIn: true,
+          needCreateFamily: false,
+          familyName: app.globalData.familyName,
+          isParent: app.globalData.selfMemberRole === 'parent' || app.globalData.selfMemberRole === 'grandparent',
+          isLoading: false
+        });
+        await this.loadData();
+        return;
+      }
+
       const result = await initUserInfo(app);
 
       if (!result.success) {
@@ -51,8 +68,9 @@ Page({
 
       this.setData({
         isLoggedIn: true,
+        needCreateFamily: false,
         familyName: result.familyName,
-        isParent: result.role === 'parent',
+        isParent: result.role === 'parent' || result.role === 'grandparent',
         isLoading: false
       });
 
@@ -82,9 +100,11 @@ Page({
     try {
       const result = await getFamilyMembers(app.globalData.familyId);
       if (result.success) {
+        const hasChildren = result.members.some(m => m.role === 'child');
         const currentMember = result.members.find(m => m._id === app.globalData.currentMemberId);
         this.setData({
           members: result.members,
+          hasChildren,
           currentMember: currentMember || result.members[0]
         });
 
@@ -176,9 +196,73 @@ Page({
     }
   },
 
+  noop() {},
+
+  showJoinModal() {
+    this.setData({ showJoinForm: true, inviteCode: '' });
+  },
+
+  hideJoinModal() {
+    this.setData({ showJoinForm: false });
+  },
+
+  onInviteCodeInput(e) {
+    this.setData({ inviteCode: e.detail.value.toUpperCase() });
+  },
+
+  async joinFamily() {
+    const code = this.data.inviteCode.trim();
+    if (!code || code.length < 4) {
+      showToast('请输入有效邀请码');
+      return;
+    }
+
+    showLoading('加入中...');
+    try {
+      const { result } = await wx.cloud.callFunction({
+        name: 'handleAuth',
+        data: { action: 'joinFamily', inviteCode: code }
+      });
+      hideLoading();
+
+      if (result.success) {
+        // 填充 globalData
+        app.globalData.openid = result.openid || app.globalData.openid;
+        app.globalData.familyId = result.familyId;
+        app.globalData.familyName = result.familyName;
+        app.globalData.selfMemberId = result.memberId;
+        app.globalData.selfMemberName = result.memberName;
+        app.globalData.selfMemberRole = result.role;
+        app.globalData.currentMemberId = result.memberId;
+        app.globalData.currentMemberName = result.memberName;
+        app.globalData.currentMemberRole = result.role;
+
+        showToast('加入成功');
+        this.setData({
+          needCreateFamily: false,
+          isLoggedIn: true,
+          showJoinForm: false,
+          familyName: result.familyName,
+          isParent: result.role === 'parent' || result.role === 'grandparent'
+        });
+        await this.loadData();
+      } else {
+        showToast(result.error || '邀请码无效');
+      }
+    } catch (err) {
+      hideLoading();
+      showToast('加入失败');
+    }
+  },
+
   // 跳转到创建家庭
   goToCreateFamily() {
     wx.navigateTo({ url: '/pages/manage-members/index?action=create' });
+  },
+
+  // 跳转到成员管理
+  goToMembers() {
+    wx.navigateTo({ url: '/pages/manage-members/index' });
   },
 
   // 跳转到积分明细

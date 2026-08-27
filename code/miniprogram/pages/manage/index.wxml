@@ -27,5 +27,11 @@
       </view>
       <text class="menu-arrow">></text>
     </view>
+
+    <view class="danger-zone">
+      <view class="btn-danger" bindtap="onClearData">
+        <text>🗑️ 清除测试数据</text>
+      </view>
+    </view>
   </view>
 </view>

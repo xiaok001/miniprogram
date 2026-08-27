@@ -3,10 +3,10 @@
  */
 
 /**
- * 校验当前用户是否为家长角色
+ * 校验当前用户是否为家长/长辈角色（拥有管理权限）
  */
 function isParent(app) {
-  return app.globalData.selfMemberRole === 'parent';
+  return app.globalData.selfMemberRole === 'parent' || app.globalData.selfMemberRole === 'grandparent';
 }
 
 /**

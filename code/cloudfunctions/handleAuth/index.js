@@ -145,11 +145,65 @@ async function createFamily(openid, familyName) {
 }
 
 /**
- * 通过邀请码加入家庭
+ * 通过邀请码加入家庭（绑定 openid 到已有成员记录）
  */
 async function joinFamily(openid, inviteCode) {
-  // TODO: 邀请码绑定流程，MVP 后期实现
-  return { success: false, error: '邀请码功能开发中' };
+  try {
+    // 1. 检查该 openid 是否已属于某个家庭
+    const { data: existing } = await db.collection('members')
+      .where({ wechatOpenId: openid, status: 'active' })
+      .get();
+
+    if (existing.length > 0) {
+      return { success: false, error: '您已属于一个家庭' };
+    }
+
+    // 2. 查找匹配的邀请码
+    const { data: members } = await db.collection('members')
+      .where({ inviteCode, status: 'active' })
+      .get();
+
+    if (members.length === 0) {
+      return { success: false, error: '邀请码无效' };
+    }
+
+    const member = members[0];
+
+    // 3. 检查邀请码是否过期
+    if (!member.inviteCodeExpireAt || Date.now() > member.inviteCodeExpireAt) {
+      return { success: false, error: '邀请码已过期，请让家人重新生成' };
+    }
+
+    // 4. 绑定 openid 到该成员记录
+    await db.collection('members').doc(member._id).update({
+      data: {
+        wechatOpenId: openid,
+        inviteCode: '',              // 清除已使用的邀请码
+        inviteCodeExpireAt: 0,
+        updatedAt: db.serverDate()
+      }
+    });
+
+    // 5. 获取家庭信息
+    const { data: families } = await db.collection('families')
+      .where({ _id: member.familyId })
+      .get();
+
+    const familyName = families.length > 0 ? families[0].name : '';
+
+    return {
+      success: true,
+      openid,
+      familyId: member.familyId,
+      familyName,
+      memberId: member._id,
+      memberName: member.name,
+      role: member.role
+    };
+  } catch (err) {
+    console.error('加入家庭失败:', err);
+    return { success: false, error: err.message };
+  }
 }
 
 /**

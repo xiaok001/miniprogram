@@ -13,9 +13,14 @@ Page({
     showAddForm: false,
     newMember: {
       name: '',
-      avatar: ''
+      avatar: '👦',
+      role: 'child'
     },
-    avatarOptions: ['👦', '👧', '🧒', '👶', '🦸', '🦹', '🧙', '🧚', '🤴', '👸', '🧑‍🎓', '🧑‍🚀']
+    roleOptions: [
+      { value: 'parent', label: '家长', avatars: ['👨', '👩', '🧑', '👤'] },
+      { value: 'grandparent', label: '长辈', avatars: ['👴', '👵', '🧓', '🤶'] },
+      { value: 'child', label: '孩子', avatars: ['👦', '👧', '🧒', '👶', '🦸', '🧙', '🤴', '👸', '🧑‍🎓', '🧑‍🚀'] }
+    ]
   },
 
   onLoad(options) {
@@ -97,7 +102,7 @@ Page({
   showAddMember() {
     this.setData({
       showAddForm: true,
-      newMember: { name: '', avatar: '👦' }
+      newMember: { name: '', avatar: '👦', role: 'child' }
     });
   },
 
@@ -109,6 +114,17 @@ Page({
 
   onNameInput(e) {
     this.setData({ 'newMember.name': e.detail.value });
+  },
+
+  onRoleSelect(e) {
+    const { role } = e.currentTarget.dataset;
+    const option = this.data.roleOptions.find(o => o.value === role);
+    if (option) {
+      this.setData({
+        'newMember.role': role,
+        'newMember.avatar': option.avatars[0]
+      });
+    }
   },
 
   selectAvatar(e) {
@@ -126,7 +142,7 @@ Page({
 
     showLoading('添加中...');
     try {
-      const result = await addMember(familyId, newMember.name, newMember.avatar);
+      const result = await addMember(familyId, newMember.name, newMember.avatar, newMember.role);
 
       hideLoading();
       if (result.success) {
@@ -159,7 +175,7 @@ Page({
       if (result.success) {
         wx.showModal({
           title: '绑定邀请码',
-          content: `邀请码：${result.code}\n\n10分钟内有效，请让孩子在小程序中输入此码完成绑定`,
+          content: `邀请码：${result.code}\n\n10分钟内有效，请让 TA 在小程序首页输入此码完成绑定`,
           showCopy: true,
           confirmText: '复制',
           success: (res) => {

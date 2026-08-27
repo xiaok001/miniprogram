@@ -31,6 +31,17 @@ function clearCache(key) {
   } catch (e) {}
 }
 
+function clearAllCache() {
+  try {
+    const { keys } = wx.getStorageInfoSync();
+    keys.forEach(key => {
+      if (key.startsWith(CACHE_PREFIX)) {
+        wx.removeStorageSync(key);
+      }
+    });
+  } catch (e) {}
+}
+
 // ========== 直连云数据库：成员 ==========
 
 async function getFamilyMembers(familyId) {
@@ -48,13 +59,13 @@ async function getFamilyMembers(familyId) {
   }
 }
 
-async function addMember(familyId, name, avatar) {
+async function addMember(familyId, name, avatar, role) {
   try {
     const result = await db.collection('members').add({
       data: {
         familyId,
         name,
-        role: 'child',
+        role: role || 'child',
         avatar: avatar || '',
         wechatOpenId: null,
         points: 0,
@@ -336,6 +347,7 @@ async function getPointRecords(familyId, memberId, page, pageSize) {
 module.exports = {
   db,
   _,
+  clearAllCache,
   getMyFamily,
   getFamilyMembers,
   addMember,

@@ -70,3 +70,22 @@
   font-size: 32rpx;
   color: #B2BEC3;
 }
+
+.danger-zone {
+  margin-top: 60rpx;
+  padding-top: 40rpx;
+  border-top: 1rpx solid #DFE6E9;
+}
+
+.btn-danger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 32rpx 24rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+  color: #E74C3C;
+  font-size: 30rpx;
+  font-weight: 500;
+}

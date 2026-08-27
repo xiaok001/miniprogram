@@ -19,26 +19,31 @@
 
   <!-- 添加按钮 -->
   <view class="add-btn-container">
-    <button class="btn-primary add-btn" bindtap="showAddMember">+ 添加孩子</button>
+    <button class="btn-primary add-btn" bindtap="showAddMember">+ 添加成员</button>
   </view>
 
   <!-- 成员列表 -->
   <view class="member-list" wx:if="{{members.length > 0}}">
     <view class="member-item" wx:for="{{members}}" wx:key="_id">
       <view class="member-avatar">
-        <text>{{item.avatar || (item.role === 'parent' ? '👨' : '👦')}}</text>
+        <text wx:if="{{item.avatar}}">{{item.avatar}}</text>
+        <text wx:elif="{{item.role === 'parent'}}">👨</text>
+        <text wx:elif="{{item.role === 'grandparent'}}">👴</text>
+        <text wx:else>👦</text>
       </view>
       <view class="member-info">
         <text class="member-name">{{item.name}}</text>
         <view class="member-meta">
-          <text class="member-role">{{item.role === 'parent' ? '家长' : '孩子'}}</text>
+          <text class="member-role" wx:if="{{item.role === 'parent'}}">家长</text>
+          <text class="member-role" wx:elif="{{item.role === 'grandparent'}}">长辈</text>
+          <text class="member-role" wx:else>孩子</text>
           <text class="member-points" wx:if="{{item.role === 'child'}}">{{item.points || 0}} 积分</text>
         </view>
-        <text class="member-wechat" wx:if="{{item.role === 'child'}}">
+        <text class="member-wechat">
           {{item.wechatOpenId ? '已绑定微信' : '未绑定微信'}}
         </text>
       </view>
-      <view class="member-actions" wx:if="{{item.role === 'child' && !item.wechatOpenId}}">
+      <view class="member-actions" wx:if="{{!item.wechatOpenId}}">
         <button class="invite-btn" data-member="{{item}}" bindtap="generateInviteCode">
           生成绑定码
         </button>
@@ -51,10 +56,26 @@
   <!-- 添加成员弹窗 -->
   <view class="modal-mask" wx:if="{{showAddForm}}" bindtap="hideAddForm">
     <view class="modal-content" catchtap="noop">
-      <text class="modal-title">添加孩子</text>
+      <text class="modal-title">添加成员</text>
 
       <view class="form-group">
-        <text class="form-label">孩子名称</text>
+        <text class="form-label">选择角色</text>
+        <view class="role-grid">
+          <view
+            wx:for="{{roleOptions}}"
+            wx:key="value"
+            class="role-item {{newMember.role === item.value ? 'selected' : ''}}"
+            data-role="{{item.value}}"
+            bindtap="onRoleSelect"
+          >
+            <text class="role-emoji">{{item.avatars[0]}}</text>
+            <text class="role-label">{{item.label}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="form-group">
+        <text class="form-label">成员名称</text>
         <input class="form-input" placeholder="如：小明" value="{{newMember.name}}" bindinput="onNameInput" />
       </view>
 
@@ -62,13 +83,23 @@
         <text class="form-label">选择头像</text>
         <view class="avatar-grid">
           <view
-            wx:for="{{avatarOptions}}"
-            wx:key="*this"
-            class="avatar-item {{newMember.avatar === item ? 'selected' : ''}}"
-            data-avatar="{{item}}"
-            bindtap="selectAvatar"
+            wx:for="{{roleOptions}}"
+            wx:for-item="opt"
+            wx:key="value"
+            wx:if="{{opt.value === newMember.role}}"
           >
-            <text>{{item}}</text>
+            <view class="avatar-grid-inner">
+              <view
+                wx:for="{{opt.avatars}}"
+                wx:for-item="av"
+                wx:key="*this"
+                class="avatar-item {{newMember.avatar === av ? 'selected' : ''}}"
+                data-avatar="{{av}}"
+                bindtap="selectAvatar"
+              >
+                <text>{{av}}</text>
+              </view>
+            </view>
           </view>
         </view>
       </view>

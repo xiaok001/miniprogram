@@ -195,6 +195,48 @@
   background: #FFF5F2;
 }
 
+.role-grid {
+  display: flex;
+  gap: 16rpx;
+}
+
+.role-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx 12rpx;
+  background: #F5F5F5;
+  border-radius: 16rpx;
+  border: 2rpx solid transparent;
+}
+
+.role-item.selected {
+  border-color: #FF7A59;
+  background: #FFF5F2;
+}
+
+.role-emoji {
+  font-size: 44rpx;
+  margin-bottom: 8rpx;
+}
+
+.role-label {
+  font-size: 24rpx;
+  color: #636E72;
+}
+
+.role-item.selected .role-label {
+  color: #FF7A59;
+  font-weight: 500;
+}
+
+.avatar-grid-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
 .modal-actions {
   display: flex;
   gap: 24rpx;

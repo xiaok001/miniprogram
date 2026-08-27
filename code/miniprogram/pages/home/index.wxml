@@ -8,8 +8,27 @@
   <view wx:elif="{{needCreateFamily}}" class="welcome-container">
     <text class="welcome-icon">🏠</text>
     <text class="welcome-title">欢迎使用家庭成长积分</text>
-    <text class="welcome-desc">创建一个家庭，开始记录孩子的成长</text>
+    <text class="welcome-desc">创建一个家庭，或输入邀请码加入已有家庭</text>
     <button class="btn-primary welcome-btn" bindtap="goToCreateFamily">创建家庭</button>
+    <view class="join-section">
+      <text class="join-divider">已有家庭？</text>
+      <button class="btn-outline welcome-btn" bindtap="showJoinModal">输入邀请码加入</button>
+    </view>
+  </view>
+
+  <!-- 输入邀请码弹窗 -->
+  <view class="modal-mask" wx:if="{{showJoinForm}}" bindtap="hideJoinModal">
+    <view class="modal-content" catchtap="noop">
+      <text class="modal-title">加入家庭</text>
+      <view class="form-group">
+        <text class="form-label">请输入邀请码</text>
+        <input class="form-input invite-code-input" placeholder="6位邀请码" value="{{inviteCode}}" bindinput="onInviteCodeInput" maxlength="6" />
+      </view>
+      <view class="modal-actions">
+        <button class="btn-secondary" bindtap="hideJoinModal">取消</button>
+        <button class="btn-primary" bindtap="joinFamily">加入</button>
+      </view>
+    </view>
   </view>
 
   <!-- 主界面 -->
@@ -23,6 +42,16 @@
           bind:change="onMemberChange"
         />
       </view>
+    </view>
+
+    <!-- 添加孩子引导（家长且无孩子时显示） -->
+    <view class="guide-card" wx:if="{{isParent && !hasChildren}}" bindtap="goToMembers">
+      <view class="guide-icon">👶</view>
+      <view class="guide-content">
+        <text class="guide-title">还没有添加孩子</text>
+        <text class="guide-desc">点击添加家庭成员，开始记录成长吧</text>
+      </view>
+      <text class="guide-arrow">></text>
     </view>
 
     <!-- 积分展示区 -->
