@@ -1,4 +1,5 @@
 {
   "navigationBarTitleText": "选择身份",
-  "navigationBarBackgroundColor": "#FF7A59"
+  "navigationBarBackgroundColor": "#FF7A59",
+  "homeButton": false
 }
