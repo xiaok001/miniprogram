@@ -1,5 +1,6 @@
 {
   "pages": [
+    "pages/profile-picker/index",
     "pages/home/index",
     "pages/shop/index",
     "pages/ranking/index",

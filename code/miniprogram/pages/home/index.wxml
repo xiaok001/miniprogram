@@ -33,14 +33,14 @@
 
   <!-- 主界面 -->
   <view wx:else class="main-content">
-    <!-- 顶部：成员切换器 -->
+    <!-- 顶部：当前身份展示 + 切换 -->
     <view class="header">
       <view class="header-top">
-        <member-switcher
-          members="{{members}}"
-          currentMemberId="{{currentMember._id}}"
-          bind:change="onMemberChange"
-        />
+        <view class="switch-btn" bindtap="onSwitchIdentity">
+          <text class="switch-avatar">{{currentMember.avatar || (currentMember.role === 'parent' ? '👨' : (currentMember.role === 'grandparent' ? '👴' : '👦'))}}</text>
+          <text class="switch-name">{{currentMember.name}}</text>
+          <text class="switch-arrow">切换 ▾</text>
+        </view>
       </view>
     </view>
 

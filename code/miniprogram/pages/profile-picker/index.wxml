@@ -1,0 +1,31 @@
+<view class="page-picker">
+  <view class="picker-header">
+    <text class="picker-icon">🏠</text>
+    <text class="picker-family">{{familyName}}</text>
+    <text class="picker-hint">请选择你的身份</text>
+  </view>
+
+  <view class="picker-grid" wx:if="{{members.length > 0}}">
+    <view
+      class="picker-item"
+      wx:for="{{members}}"
+      wx:key="_id"
+      data-member="{{item}}"
+      bindtap="onSelectMember"
+    >
+      <view class="picker-avatar {{item.role === 'parent' || item.role === 'grandparent' ? 'avatar-parent' : 'avatar-child'}}">
+        <text wx:if="{{item.avatar}}">{{item.avatar}}</text>
+        <text wx:elif="{{item.role === 'parent'}}">👨</text>
+        <text wx:elif="{{item.role === 'grandparent'}}">👴</text>
+        <text wx:else>👦</text>
+      </view>
+      <text class="picker-name">{{item.name}}</text>
+      <text class="picker-role" wx:if="{{item.role === 'parent'}}">家长</text>
+      <text class="picker-role" wx:elif="{{item.role === 'grandparent'}}">长辈</text>
+    </view>
+  </view>
+
+  <view class="picker-empty" wx:else>
+    <text class="picker-empty-text">暂无家庭成员</text>
+  </view>
+</view>

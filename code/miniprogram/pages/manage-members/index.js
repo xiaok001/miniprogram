@@ -1,6 +1,7 @@
 const app = getApp();
 const { showLoading, hideLoading, showToast, showSuccess } = require('../../utils/util');
 const { getFamilyMembers, addMember } = require('../../utils/db');
+const session = require('../../utils/session');
 
 Page({
   data: {
@@ -64,6 +65,9 @@ Page({
         app.globalData.currentMemberId = result.memberId;
         app.globalData.currentMemberName = result.memberName;
         app.globalData.currentMemberRole = result.role;
+
+        // 写入会话
+        session.login(result.memberId, result.familyId);
 
         showSuccess('创建成功');
         this.setData({

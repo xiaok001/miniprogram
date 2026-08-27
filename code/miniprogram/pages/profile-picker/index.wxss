@@ -1,0 +1,99 @@
+.page-picker {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #FF7A59 0%, #FF9A76 30%, #F5F5F5 30%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 80rpx;
+}
+
+.picker-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 60rpx;
+}
+
+.picker-icon {
+  font-size: 100rpx;
+  margin-bottom: 16rpx;
+}
+
+.picker-family {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+  margin-bottom: 8rpx;
+}
+
+.picker-hint {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.picker-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40rpx;
+  padding: 0 48rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.picker-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 180rpx;
+}
+
+.picker-avatar {
+  width: 140rpx;
+  height: 140rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 72rpx;
+  border-radius: 50%;
+  margin-bottom: 16rpx;
+  transition: transform 0.15s ease;
+}
+
+.picker-avatar:active {
+  transform: scale(0.92);
+}
+
+.avatar-parent {
+  background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
+  border: 4rpx solid #90CAF9;
+}
+
+.avatar-child {
+  background: linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%);
+  border: 4rpx solid #FFCC80;
+}
+
+.picker-name {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #FFFFFF;
+  margin-bottom: 4rpx;
+}
+
+.picker-role {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.2);
+  padding: 2rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.picker-empty {
+  margin-top: 120rpx;
+}
+
+.picker-empty-text {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.6);
+}

@@ -1,3 +1,5 @@
+const session = require('./utils/session');
+
 App({
   globalData: {
     // 当前登录用户信息
@@ -27,5 +29,26 @@ App({
       env: 'cloud1-1g7bj1587ac5a8b5',
       traceUser: true
     });
+
+    // 从本地会话恢复 currentMemberId
+    this.restoreSession();
+  },
+
+  onShow() {
+    // 从后台恢复前台时检查会话是否超时
+    if (this.globalData.familyId && this.globalData.currentMemberId) {
+      if (session.checkExpired()) {
+        session.logoutAndRedirect();
+      } else {
+        session.touch();
+      }
+    }
+  },
+
+  restoreSession() {
+    const sess = session.getSession();
+    if (sess && sess.currentMemberId) {
+      this.globalData.currentMemberId = sess.currentMemberId;
+    }
   }
 });

@@ -2,6 +2,7 @@ const app = getApp();
 const { initUserInfo, isParent } = require('../../utils/auth');
 const { formatDate, showLoading, hideLoading, showToast } = require('../../utils/util');
 const { getFamilyMembers, getTodayTasks, confirmTask } = require('../../utils/db');
+const session = require('../../utils/session');
 
 Page({
   data: {
@@ -34,7 +35,18 @@ Page({
   },
 
   onShow() {
+    // 检查会话是否超时（从后台恢复前台时）
     if (this.data.isLoggedIn && app.globalData.familyId) {
+      if (app.globalData.currentMemberId && session.checkExpired()) {
+        session.logoutAndRedirect();
+        return;
+      }
+      // 已登录但没有会话（首次升级到会话版本），跳转身份选择页
+      if (!app.globalData.currentMemberId) {
+        session.goToPicker();
+        return;
+      }
+      session.touch();
       this.loadData();
     } else if (!this.data.isLoggedIn) {
       this.initApp();
@@ -43,7 +55,14 @@ Page({
 
   async initApp() {
     try {
-      // 如果 globalData 已有家庭信息（刚创建完家庭），直接使用，无需再查云端
+      // 先检查本地是否有有效会话
+      const sess = session.getSession();
+      if (sess && sess.currentMemberId && !session.checkExpired()) {
+        // 有有效会话，恢复状态
+        app.globalData.currentMemberId = sess.currentMemberId;
+      }
+
+      // 如果 globalData 已有家庭信息（刚创建完家庭），直接使用
       if (app.globalData.familyId && app.globalData.selfMemberRole) {
         this.setData({
           isLoggedIn: true,
@@ -74,6 +93,12 @@ Page({
         isLoading: false
       });
 
+      // 登录成功但没有有效会话 → 跳转身份选择页
+      if (!session.getSession() || session.checkExpired()) {
+        session.goToPicker();
+        return;
+      }
+
       await this.loadData();
     } catch (err) {
       console.error('初始化失败:', err);
@@ -83,6 +108,7 @@ Page({
   },
 
   async loadData() {
+    session.touch();
     showLoading();
     try {
       await Promise.all([
@@ -113,6 +139,11 @@ Page({
           app.globalData.currentMemberId = first._id;
           app.globalData.currentMemberName = first.name;
           app.globalData.currentMemberRole = first.role;
+          // 写入会话
+          session.login(first._id, app.globalData.familyId);
+        } else if (currentMember) {
+          // 确保会话存在
+          session.login(currentMember._id, app.globalData.familyId);
         }
       }
     } catch (err) {
@@ -160,15 +191,14 @@ Page({
     }
   },
 
-  // 切换成员
-  onMemberChange(e) {
-    const { member } = e.detail;
-    this.setData({ currentMember: member });
-    this.loadTodayTasks();
+  // 切换身份（登出 + 跳转身份选择页）
+  onSwitchIdentity() {
+    session.logoutAndRedirect();
   },
 
   // 确认任务（家长操作）
   async onConfirmTask(e) {
+    session.touch();
     const { task, record } = e.detail;
 
     if (!record) {
@@ -236,6 +266,9 @@ Page({
         app.globalData.currentMemberId = result.memberId;
         app.globalData.currentMemberName = result.memberName;
         app.globalData.currentMemberRole = result.role;
+
+        // 写入会话
+        session.login(result.memberId, result.familyId);
 
         showToast('加入成功');
         this.setData({
