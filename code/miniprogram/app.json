@@ -1,7 +1,7 @@
 {
   "pages": [
-    "pages/profile-picker/index",
     "pages/home/index",
+    "pages/profile-picker/index",
     "pages/shop/index",
     "pages/ranking/index",
     "pages/manage/index",
