@@ -7,6 +7,7 @@ Page({
   data: {
     isLoggedIn: false,
     isParent: false,
+    currentMember: null,
     menuItems: [
       { id: 'tasks', icon: '📋', title: '任务配置', desc: '管理孩子的任务', url: '/pages/manage-tasks/index' },
       { id: 'rewards', icon: '🎁', title: '奖励配置', desc: '管理可兑换奖励', url: '/pages/manage-rewards/index' },
@@ -16,10 +17,33 @@ Page({
   },
 
   onShow() {
+    const loggedIn = !!app.globalData.familyId;
+    const parent = isParent(app);
     this.setData({
-      isLoggedIn: !!app.globalData.familyId,
-      isParent: isParent(app)
+      isLoggedIn: loggedIn,
+      isParent: parent,
+      currentMember: {
+        _id: app.globalData.currentMemberId,
+        name: app.globalData.currentMemberName,
+        role: app.globalData.currentMemberRole,
+        points: 0
+      }
     });
+
+    // 加载孩子积分
+    if (loggedIn && !parent && app.globalData.currentMemberId) {
+      this.loadChildPoints();
+    }
+  },
+
+  async loadChildPoints() {
+    try {
+      const { getMyFamily } = require('../../utils/db');
+      const result = await getMyFamily();
+      if (result && result.success) {
+        this.setData({ 'currentMember.points': result.points || 0 });
+      }
+    } catch (err) {}
   },
 
   goToCreateFamily() {
@@ -35,6 +59,22 @@ Page({
     }
 
     wx.navigateTo({ url: item.url });
+  },
+
+  goToShop() {
+    wx.switchTab({ url: '/pages/shop/index' });
+  },
+
+  goToPoints() {
+    wx.navigateTo({ url: '/pages/point-history/index' });
+  },
+
+  goToRedemptions() {
+    wx.navigateTo({ url: '/pages/redemption-history/index' });
+  },
+
+  goToRanking() {
+    wx.switchTab({ url: '/pages/ranking/index' });
   },
 
   async onClearData() {

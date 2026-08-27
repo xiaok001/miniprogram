@@ -196,6 +196,14 @@ Page({
     session.logoutAndRedirect();
   },
 
+  // 孩子点击任务卡片
+  onTaskTap(e) {
+    const { task } = e.detail;
+    if (task.status === 'pending' && !this.data.isParent) {
+      showToast('请告诉家长帮你确认哦 💪');
+    }
+  },
+
   // 确认任务（家长操作）
   async onConfirmTask(e) {
     session.touch();

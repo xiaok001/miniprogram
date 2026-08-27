@@ -78,6 +78,14 @@
         <view class="progress-bar-fill" style="width: {{totalTasks > 0 ? (completedCount / totalTasks * 100) : 0}}%"></view>
       </view>
 
+      <!-- 孩子视角：醒目的完成任务按钮 -->
+      <view class="task-cta" wx:if="{{!isParent && todayTasks.length > 0}}">
+        <view class="task-cta-bar">
+          <text class="task-cta-text">🎯 {{todayTasks.length - completedCount}} 个任务待完成</text>
+          <text class="task-cta-hint">向下滑动查看任务列表</text>
+        </view>
+      </view>
+
       <!-- 任务列表 -->
       <view class="task-list" wx:if="{{todayTasks.length > 0}}">
         <task-card
@@ -86,6 +94,7 @@
           task="{{item}}"
           confirmMode="{{isParent && item.status === 'submitted'}}"
           bind:confirm="onConfirmTask"
+          bind:tap="onTaskTap"
         />
       </view>
 
