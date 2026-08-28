@@ -222,9 +222,22 @@
 }
 
 .guide-arrow {
-  font-size: 32rpx;
-  color: #FF9800;
-  font-weight: bold;
+  width: 32rpx;
+  height: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.guide-arrow::after {
+  content: '';
+  width: 12rpx;
+  height: 12rpx;
+  border-top: 3rpx solid #FF9800;
+  border-right: 3rpx solid #FF9800;
+  transform: rotate(45deg);
+  border-radius: 1rpx;
 }
 
 /* ── 待审核任务模块 ── */
@@ -468,8 +481,19 @@
 }
 
 .section-link {
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+}
+
+.section-link-text {
   font-size: 26rpx;
   color: #FF7A59;
+}
+
+.section-link .chevron-right::after {
+  border-top-color: #FF7A59;
+  border-right-color: #FF7A59;
 }
 
 /* 进度条 */
