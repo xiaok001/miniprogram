@@ -12,7 +12,8 @@ Page({
       { id: 'tasks', icon: '📋', title: '任务配置', desc: '管理孩子的任务', url: '/pages/manage-tasks/index' },
       { id: 'rewards', icon: '🎁', title: '奖励配置', desc: '管理可兑换奖励', url: '/pages/manage-rewards/index' },
       { id: 'penalties', icon: '⚠️', title: '惩罚管理', desc: '配置惩罚项并触发扣分', url: '/pages/manage-penalties/index' },
-      { id: 'members', icon: '👨‍👩‍👧‍👦', title: '成员管理', desc: '添加/编辑家庭成员', url: '/pages/manage-members/index' }
+      { id: 'members', icon: '👨‍👩‍👧‍👦', title: '成员管理', desc: '添加/编辑家庭成员', url: '/pages/manage-members/index' },
+      { id: 'guide', icon: '📖', title: '使用指南', desc: '功能介绍与新手玩法说明', url: '/pages/guide/index' }
     ]
   },
 
@@ -77,6 +78,10 @@ Page({
 
   goToRanking() {
     wx.switchTab({ url: '/pages/ranking/index' });
+  },
+
+  goToGuide() {
+    wx.navigateTo({ url: '/pages/guide/index' });
   },
 
   async onClearData() {

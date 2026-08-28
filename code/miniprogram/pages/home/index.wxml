@@ -14,6 +14,9 @@
       <text class="join-divider">已有家庭？</text>
       <button class="btn-outline welcome-btn" bindtap="showJoinModal">输入邀请码加入</button>
     </view>
+    <view class="welcome-guide-link" bindtap="goToGuide">
+      <text class="guide-link-text">📖 了解小程序是做什么的？查看使用指南 →</text>
+    </view>
   </view>
 
   <!-- 输入邀请码弹窗 -->
@@ -196,6 +199,10 @@
       <view class="action-item" bindtap="goToRedemptions">
         <text class="action-icon">📋</text>
         <text class="action-text">兑换记录</text>
+      </view>
+      <view class="action-item" bindtap="goToGuide">
+        <text class="action-icon">📖</text>
+        <text class="action-text">使用指南</text>
       </view>
     </view>
   </view>

@@ -10,7 +10,8 @@
     "pages/manage-penalties/index",
     "pages/manage-members/index",
     "pages/point-history/index",
-    "pages/redemption-history/index"
+    "pages/redemption-history/index",
+    "pages/guide/index"
   ],
   "window": {
     "backgroundTextStyle": "light",

@@ -1,0 +1,166 @@
+<view class="guide-page">
+  <!-- 顶部 Banner -->
+  <view class="hero-banner">
+    <view class="hero-icon-box">🏠</view>
+    <view class="hero-title">小小成就家</view>
+    <view class="hero-subtitle">家庭儿童习惯养成与成长积分激励工具</view>
+    <view class="hero-tags">
+      <text class="hero-tag">✨ 正向激励</text>
+      <text class="hero-tag">🎯 闭环审核</text>
+      <text class="hero-tag">👨‍👩‍👧 亲子共育</text>
+    </view>
+  </view>
+
+  <!-- 选项卡导航 -->
+  <view class="tab-nav">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="*this"
+      class="tab-item {{activeTab === index ? 'active' : ''}}"
+      data-index="{{index}}"
+      bindtap="onTabChange"
+    >
+      <text class="tab-text">{{item}}</text>
+      <view class="tab-line" wx:if="{{activeTab === index}}"></view>
+    </view>
+  </view>
+
+  <!-- 内容区域 -->
+  <view class="content-container">
+    <!-- 1. 产品理念 -->
+    <view wx:if="{{activeTab === 0}}" class="tab-content">
+      <view class="intro-card">
+        <view class="intro-title">💡 它是干什么用的？</view>
+        <view class="intro-desc">
+          「小小成就家」是一款面向现代家庭的成长激励工具。通过将日常生活习惯、学习目标转化为趣味任务与成长积分，帮助孩子在积极正向的反馈中树立契约意识、培养自主自律的好习惯。
+        </view>
+      </view>
+
+      <view class="section-title">核心设计特色</view>
+      <view class="feature-grid">
+        <view class="feature-card" wx:for="{{features}}" wx:key="title">
+          <view class="feature-icon">{{item.icon}}</view>
+          <view class="feature-info">
+            <view class="feature-name">{{item.title}}</view>
+            <view class="feature-desc">{{item.desc}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 2. 快速上手 -->
+    <view wx:if="{{activeTab === 1}}" class="tab-content">
+      <view class="section-title">🚀 4步轻松上手</view>
+      <view class="steps-flow">
+        <view class="step-card" wx:for="{{steps}}" wx:key="num">
+          <view class="step-badge">{{item.num}}</view>
+          <view class="step-body">
+            <view class="step-header">
+              <text class="step-icon">{{item.icon}}</text>
+              <text class="step-title">{{item.title}}</text>
+            </view>
+            <view class="step-desc">{{item.desc}}</view>
+          </view>
+        </view>
+      </view>
+
+      <view class="tip-box">
+        <text class="tip-icon">💡</text>
+        <text class="tip-text">提示：任务与奖励随时可在「管理」页面中新增、调整或禁用，灵活适应孩子的成长阶段。</text>
+      </view>
+    </view>
+
+    <!-- 3. 角色分工 -->
+    <view wx:if="{{activeTab === 2}}" class="tab-content">
+      <view class="role-card parent-card">
+        <view class="role-header">
+          <text class="role-avatar">👨‍👩‍👧</text>
+          <view class="role-info">
+            <text class="role-name">家长 / 长辈视角</text>
+            <text class="role-tag parent-tag">管理与把关</text>
+          </view>
+        </view>
+        <view class="role-points">
+          <view class="role-point-item">
+            <text class="dot">●</text>
+            <text class="text">发布每日与周期任务，配置奖励与积分分值</text>
+          </view>
+          <view class="role-point-item">
+            <text class="dot">●</text>
+            <text class="text">审核孩子打卡提交，一键通过或驳回</text>
+          </view>
+          <view class="role-point-item">
+            <text class="dot">●</text>
+            <text class="text">支持 2 分钟会话超时与 PIN 码安全锁，防误操作</text>
+          </view>
+          <view class="role-point-item">
+            <text class="dot">●</text>
+            <text class="text">管理家庭成员，生成邀请码协同育儿</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="role-card child-card">
+        <view class="role-header">
+          <text class="role-avatar">👦👧</text>
+          <view class="role-info">
+            <text class="role-name">孩子视角</text>
+            <text class="role-tag child-tag">打卡与激励</text>
+          </view>
+        </view>
+        <view class="role-points">
+          <view class="role-point-item">
+            <text class="dot">●</text>
+            <text class="text">在首页查看今日目标，一键点击「去完成」提交打卡</text>
+          </view>
+          <view class="role-point-item">
+            <text class="dot">●</text>
+            <text class="text">查看个人积分账户，体验点滴积累的成就感</text>
+          </view>
+          <view class="role-point-item">
+            <text class="dot">●</text>
+            <text class="text">前往「奖励商城」用积分兑换心仪的愿望礼物</text>
+          </view>
+          <view class="role-point-item">
+            <text class="dot">●</text>
+            <text class="text">查看「家庭榜」了解每周进步与家庭荣誉</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 4. 常见问答 -->
+    <view wx:if="{{activeTab === 3}}" class="tab-content">
+      <view class="section-title">❓ 常见疑问解答</view>
+      <view class="faq-list">
+        <view
+          class="faq-item {{expandedFaq === index ? 'expanded' : ''}}"
+          wx:for="{{faqs}}"
+          wx:key="q"
+          data-index="{{index}}"
+          bindtap="toggleFaq"
+        >
+          <view class="faq-q">
+            <text class="faq-q-icon">Q</text>
+            <text class="faq-q-text">{{item.q}}</text>
+            <text class="faq-arrow">{{expandedFaq === index ? '▲' : '▼'}}</text>
+          </view>
+          <view class="faq-a" wx:if="{{expandedFaq === index}}">
+            <text class="faq-a-icon">A</text>
+            <text class="faq-a-text">{{item.a}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作按钮 -->
+  <view class="bottom-bar">
+    <button wx:if="{{!hasFamily}}" class="btn-action btn-primary" bindtap="goToCreateFamily">
+      创建我的家庭
+    </button>
+    <button wx:else class="btn-action btn-primary" bindtap="goToHome">
+      返回首页使用
+    </button>
+  </view>
+</view>

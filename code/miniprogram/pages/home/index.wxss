@@ -74,6 +74,19 @@
   border: none;
 }
 
+.welcome-guide-link {
+  margin-top: 48rpx;
+  padding: 16rpx 28rpx;
+  background: rgba(255, 122, 89, 0.08);
+  border-radius: 30rpx;
+}
+
+.guide-link-text {
+  font-size: 26rpx;
+  color: #FF7A59;
+  font-weight: 500;
+}
+
 .invite-code-input {
   text-align: center;
   font-size: 40rpx;

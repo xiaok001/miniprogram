@@ -457,5 +457,10 @@ Page({
   // 跳转到奖励商城
   goToShop() {
     wx.switchTab({ url: '/pages/shop/index' });
+  },
+
+  // 跳转到使用指南
+  goToGuide() {
+    wx.navigateTo({ url: '/pages/guide/index' });
   }
 });
