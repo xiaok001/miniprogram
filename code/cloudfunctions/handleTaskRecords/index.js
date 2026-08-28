@@ -12,6 +12,8 @@ exports.main = async (event, context) => {
       return await submitTask(openid, event);
     case 'confirm':
       return await confirmTask(openid, event);
+    case 'reject':
+      return await rejectTask(openid, event);
     case 'list':
       return await listRecords(openid, event);
     default:
@@ -155,6 +157,38 @@ async function confirmTask(openid, event) {
 
     // 加分
     await addPoints(familyId, memberId, taskId, parent._id, recordId);
+
+    return { success: true };
+  } catch (err) {
+    return { success: false, error: err.message };
+  }
+}
+
+/**
+ * 家长驳回任务（状态退回 pending，不产生积分变化）
+ */
+async function rejectTask(openid, event) {
+  try {
+    const { recordId, familyId } = event;
+
+    const parent = await verifyParent(openid, familyId);
+    if (!parent) return { success: false, error: '无权限：仅家长可驳回任务' };
+
+    const { data: records } = await db.collection('task_records')
+      .where({ _id: recordId, familyId, status: 'submitted' })
+      .get();
+
+    if (records.length === 0) {
+      return { success: false, error: '记录不存在或已处理' };
+    }
+
+    // 退回 pending，清除提交记录
+    await db.collection('task_records').doc(recordId).update({
+      data: {
+        status: 'pending',
+        submittedBy: null
+      }
+    });
 
     return { success: true };
   } catch (err) {

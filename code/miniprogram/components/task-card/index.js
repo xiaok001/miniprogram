@@ -4,22 +4,30 @@ Component({
       type: Object,
       value: {}
     },
-    // 是否为确认模式（家长端）
-    confirmMode: {
-      type: Boolean,
-      value: false
+    role: {
+      type: String,
+      value: 'parent' // parent / child
     }
   },
 
   methods: {
     onTap() {
-      const { task } = this.data;
-      this.triggerEvent('tap', { task });
+      this.triggerEvent('tap', { task: this.data.task });
     },
 
-    onConfirm() {
-      const { task } = this.data;
-      this.triggerEvent('confirm', { task, record: task.record });
+    // 孩子：提交任务完成
+    onSubmit() {
+      this.triggerEvent('submit', { task: this.data.task });
+    },
+
+    // 家长：审核通过
+    onApprove() {
+      this.triggerEvent('approve', { task: this.data.task, record: this.data.task.record });
+    },
+
+    // 家长：驳回
+    onReject() {
+      this.triggerEvent('reject', { task: this.data.task, record: this.data.task.record });
     }
   }
 });

@@ -309,6 +309,32 @@
   color: rgba(255, 255, 255, 0.8);
 }
 
+/* 任务为空 */
+.empty-tasks {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40rpx 0;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 16rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #636E72;
+  margin-bottom: 24rpx;
+}
+
+.empty-btn {
+  width: auto;
+  padding: 16rpx 48rpx;
+  font-size: 28rpx;
+  border-radius: 40rpx;
+}
+
 /* 任务列表 */
 .task-list {
   margin: 0 -8rpx;

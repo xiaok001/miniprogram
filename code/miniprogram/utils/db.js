@@ -306,6 +306,14 @@ async function confirmTask(recordId, familyId, memberId, taskId, points) {
   return result;
 }
 
+async function rejectTask(recordId, familyId) {
+  const { result } = await wx.cloud.callFunction({
+    name: 'handleTaskRecords',
+    data: { action: 'reject', recordId, familyId }
+  });
+  return result;
+}
+
 // ========== 保留云函数：兑换（涉及积分） ==========
 
 async function redeemReward(memberId, rewardId, familyId) {
@@ -363,6 +371,7 @@ module.exports = {
   togglePenaltyItem,
   submitTask,
   confirmTask,
+  rejectTask,
   redeemReward,
   getRedemptionRecords,
   getFamilyRanking,

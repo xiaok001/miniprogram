@@ -30,9 +30,6 @@ Page({
       }
     });
 
-    // 同步 tabBar 文字（确保从任何 tab 进入都正确）
-    wx.setTabBarItem({ index: 3, text: parent ? '管理' : '我的' });
-
     // 加载孩子积分
     if (loggedIn && !parent && app.globalData.currentMemberId) {
       this.loadChildPoints();

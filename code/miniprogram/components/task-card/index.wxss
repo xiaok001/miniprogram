@@ -9,7 +9,7 @@
 }
 
 .task-card.completed {
-  opacity: 0.7;
+  opacity: 0.65;
 }
 
 .task-icon {
@@ -36,10 +36,22 @@
   color: #2D3436;
 }
 
+.title-done {
+  text-decoration: line-through;
+  color: #B2BEC3;
+}
+
 .task-status {
   font-size: 22rpx;
-  color: #FFD166;
   margin-top: 4rpx;
+}
+
+.status-submitted {
+  color: #FFD166;
+}
+
+.status-confirmed {
+  color: #06D6A0;
 }
 
 .task-right {
@@ -82,9 +94,30 @@
   font-size: 24rpx;
 }
 
-.confirm-btn {
+/* 孩子：去完成按钮 */
+.submit-btn {
   font-size: 24rpx;
   background: #FF7A59;
+  color: #FFFFFF;
+  border: none;
+  padding: 8rpx 28rpx;
+  border-radius: 8rpx;
+  line-height: 1.5;
+}
+
+.submit-btn::after {
+  border: none;
+}
+
+/* 家长：审核按钮组 */
+.review-btns {
+  display: flex;
+  gap: 12rpx;
+}
+
+.approve-btn {
+  font-size: 24rpx;
+  background: #06D6A0;
   color: #FFFFFF;
   border: none;
   padding: 8rpx 24rpx;
@@ -92,6 +125,20 @@
   line-height: 1.5;
 }
 
-.confirm-btn::after {
+.approve-btn::after {
+  border: none;
+}
+
+.reject-btn {
+  font-size: 24rpx;
+  background: #FFFFFF;
+  color: #E74C3C;
+  border: 2rpx solid #E74C3C;
+  padding: 8rpx 24rpx;
+  border-radius: 8rpx;
+  line-height: 1.5;
+}
+
+.reject-btn::after {
   border: none;
 }

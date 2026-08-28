@@ -1,7 +1,7 @@
 const app = getApp();
 const { initUserInfo, isParent } = require('../../utils/auth');
 const { formatDate, showLoading, hideLoading, showToast } = require('../../utils/util');
-const { getFamilyMembers, getTodayTasks, confirmTask } = require('../../utils/db');
+const { getFamilyMembers, getTodayTasks, confirmTask, submitTask, rejectTask } = require('../../utils/db');
 const session = require('../../utils/session');
 
 Page({
@@ -25,6 +25,8 @@ Page({
     rankingPreview: [],
     // 是否为家长
     isParent: false,
+    // 当前会话角色
+    role: 'parent',
     // 邀请码加入
     showJoinForm: false,
     inviteCode: ''
@@ -41,13 +43,12 @@ Page({
         session.logoutAndRedirect();
         return;
       }
-      // 已登录但没有会话（首次升级到会话版本），跳转身份选择页
       if (!app.globalData.currentMemberId) {
         session.goToPicker();
         return;
       }
       session.touch();
-      this.updateTabBar();
+      this.setData({ role: app.globalData.currentMemberRole || 'parent' });
       this.loadData();
     } else if (!this.data.isLoggedIn) {
       this.initApp();
@@ -72,7 +73,6 @@ Page({
           isParent: app.globalData.selfMemberRole === 'parent' || app.globalData.selfMemberRole === 'grandparent',
           isLoading: false
         });
-        this.updateTabBar();
         await this.loadData();
         return;
       }
@@ -95,9 +95,6 @@ Page({
         isLoading: false
       });
 
-      // 更新 tabBar 文字
-      this.updateTabBar();
-
       // 登录成功但没有有效会话 → 跳转身份选择页
       if (!session.getSession() || session.checkExpired()) {
         session.goToPicker();
@@ -110,15 +107,6 @@ Page({
       this.setData({ isLoading: false });
       showToast('加载失败，请重试');
     }
-  },
-
-  // 根据角色更新 tabBar 文字
-  updateTabBar() {
-    const isChild = app.globalData.selfMemberRole === 'child';
-    wx.setTabBarItem({
-      index: 3,
-      text: isChild ? '我的' : '管理'
-    });
   },
 
   async loadData() {
@@ -210,24 +198,33 @@ Page({
     session.logoutAndRedirect();
   },
 
-  // 孩子点击任务卡片
-  onTaskTap(e) {
+  // 孩子：提交任务完成
+  async onTaskSubmit(e) {
+    session.touch();
     const { task } = e.detail;
-    if (task.status === 'pending' && !this.data.isParent) {
-      showToast('请告诉家长帮你确认哦 💪');
+    try {
+      const result = await submitTask(
+        task._id,
+        app.globalData.currentMemberId,
+        app.globalData.familyId,
+        formatDate(new Date())
+      );
+      if (result.success) {
+        showToast('已提交，等待家长确认');
+        await this.loadData();
+      } else {
+        showToast(result.error || '提交失败');
+      }
+    } catch (err) {
+      showToast('操作失败');
     }
   },
 
-  // 确认任务（家长操作）
-  async onConfirmTask(e) {
+  // 家长：审核通过
+  async onTaskApprove(e) {
     session.touch();
     const { task, record } = e.detail;
-
-    if (!record) {
-      showToast('任务尚未提交');
-      return;
-    }
-
+    if (!record) { showToast('任务尚未提交'); return; }
     try {
       const result = await confirmTask(
         record._id,
@@ -236,12 +233,29 @@ Page({
         task._id,
         task.points
       );
-
       if (result.success) {
-        showToast('已确认');
+        showToast('已确认 +${task.points} 积分');
         await this.loadData();
       } else {
         showToast(result.error || '确认失败');
+      }
+    } catch (err) {
+      showToast('操作失败');
+    }
+  },
+
+  // 家长：驳回
+  async onTaskReject(e) {
+    session.touch();
+    const { record } = e.detail;
+    if (!record) { showToast('任务尚未提交'); return; }
+    try {
+      const result = await rejectTask(record._id, app.globalData.familyId);
+      if (result.success) {
+        showToast('已驳回，任务退回待完成');
+        await this.loadData();
+      } else {
+        showToast(result.error || '操作失败');
       }
     } catch (err) {
       showToast('操作失败');
@@ -292,9 +306,6 @@ Page({
         // 写入会话
         session.login(result.memberId, result.familyId);
 
-        // 更新 tabBar 文字
-        this.updateTabBar();
-
         showToast('加入成功');
         this.setData({
           needCreateFamily: false,
@@ -321,6 +332,11 @@ Page({
   // 跳转到成员管理
   goToMembers() {
     wx.navigateTo({ url: '/pages/manage-members/index' });
+  },
+
+  // 跳转到任务配置
+  goToManageTasks() {
+    wx.navigateTo({ url: '/pages/manage-tasks/index' });
   },
 
   // 跳转到积分明细

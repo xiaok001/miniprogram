@@ -29,3 +29,5 @@
 
   <empty-state wx:else icon="🏆" text="暂无排行数据" />
 </view>
+
+<tab-bar current="trophy" />

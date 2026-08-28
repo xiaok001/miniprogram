@@ -31,3 +31,5 @@
 
   <empty-state wx:else icon="🎁" text="暂无奖励，去管理端添加吧" />
 </view>
+
+<tab-bar current="gift" />

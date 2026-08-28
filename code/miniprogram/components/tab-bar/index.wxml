@@ -1,0 +1,18 @@
+<view class="tab-bar-placeholder"></view>
+<view class="tab-bar">
+  <view
+    wx:for="{{visibleTabs}}"
+    wx:key="pagePath"
+    class="tab-item {{current === item.icon ? 'active' : ''}}"
+    data-path="{{item.pagePath}}"
+    data-index="{{item.index}}"
+    bindtap="onTabTap"
+  >
+    <image
+      class="tab-icon"
+      src="/images/icons/{{item.icon}}_{{current === item.icon ? 'active' : 'gray'}}.png"
+      mode="aspectFit"
+    />
+    <text class="tab-text">{{item.text}}</text>
+  </view>
+</view>

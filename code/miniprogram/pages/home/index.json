@@ -1,9 +1,9 @@
 {
   "usingComponents": {
-    "member-switcher": "../../components/member-switcher/index",
-    "task-card": "../../components/task-card/index",
-    "point-display": "../../components/point-display/index",
-    "empty-state": "../../components/empty-state/index"
-  },
-  "navigationBarTitleText": "家庭成长积分"
+    "task-card": "/components/task-card/index",
+    "member-switcher": "/components/member-switcher/index",
+    "point-display": "/components/point-display/index",
+    "empty-state": "/components/empty-state/index",
+    "tab-bar": "/components/tab-bar/index"
+  }
 }

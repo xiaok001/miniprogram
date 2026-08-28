@@ -79,10 +79,10 @@
       </view>
 
       <!-- 孩子视角：醒目的完成任务按钮 -->
-      <view class="task-cta" wx:if="{{!isParent && todayTasks.length > 0}}">
+      <view class="task-cta" wx:if="{{role === 'child' && todayTasks.length > 0}}">
         <view class="task-cta-bar">
           <text class="task-cta-text">🎯 {{todayTasks.length - completedCount}} 个任务待完成</text>
-          <text class="task-cta-hint">向下滑动查看任务列表</text>
+          <text class="task-cta-hint">点击「去完成」提交任务</text>
         </view>
       </view>
 
@@ -92,19 +92,20 @@
           wx:for="{{todayTasks}}"
           wx:key="_id"
           task="{{item}}"
-          confirmMode="{{isParent && item.status === 'submitted'}}"
-          bind:confirm="onConfirmTask"
-          bind:tap="onTaskTap"
+          role="{{role}}"
+          bind:submit="onTaskSubmit"
+          bind:approve="onTaskApprove"
+          bind:reject="onTaskReject"
         />
       </view>
 
-      <empty-state
-        wx:else
-        icon="📋"
-        text="还没有任务，去管理端添加吧"
-        showAction="{{isParent}}"
-        actionText="去添加"
-      />
+      <!-- 任务为空：孩子和家长看到不同提示 -->
+      <view class="empty-tasks" wx:else>
+        <text class="empty-icon">📋</text>
+        <text class="empty-text" wx:if="{{role === 'child'}}">今天还没有安排任务，家长安排后就能看到啦</text>
+        <text class="empty-text" wx:else>还没有任务，去管理端添加吧</text>
+        <button wx:if="{{isParent}}" class="btn-primary empty-btn" bindtap="goToManageTasks">去添加</button>
+      </view>
     </view>
 
     <!-- 家庭成长榜预览 -->
@@ -144,3 +145,5 @@
     </view>
   </view>
 </view>
+
+<tab-bar current="home" />

@@ -3,19 +3,38 @@
     <text>{{task.icon || '⭐'}}</text>
   </view>
   <view class="task-info">
-    <text class="task-title">{{task.title}}</text>
-    <text class="task-status" wx:if="{{task.status === 'submitted'}}">等待确认</text>
+    <text class="task-title {{task.status === 'confirmed' ? 'title-done' : ''}}">{{task.title}}</text>
+    <text class="task-status status-submitted" wx:if="{{task.status === 'submitted'}}">已提交，等待确认</text>
+    <text class="task-status status-confirmed" wx:elif="{{task.status === 'confirmed'}}">已完成</text>
   </view>
   <view class="task-right">
-    <text class="task-points {{task.status === 'confirmed' ? 'points-earned' : ''}}">+{{task.points}}</text>
-    <view class="task-check" wx:if="{{task.status === 'confirmed'}}">
-      <text>✓</text>
-    </view>
-    <view class="task-pending" wx:elif="{{task.status === 'submitted'}}">
-      <text>⏳</text>
-    </view>
-    <button class="confirm-btn" wx:elif="{{confirmMode}}" catchtap="onConfirm">
-      确认
-    </button>
+    <!-- 已确认：打勾 + 积分 -->
+    <block wx:if="{{task.status === 'confirmed'}}">
+      <text class="task-points points-earned">+{{task.points}}</text>
+      <view class="task-check"><text>✓</text></view>
+    </block>
+
+    <!-- 孩子视角：已提交，禁用态 -->
+    <block wx:elif="{{role === 'child' && task.status === 'submitted'}}">
+      <view class="task-pending"><text>⏳</text></view>
+    </block>
+
+    <!-- 孩子视角：待完成，显示"去完成"按钮 -->
+    <block wx:elif="{{role === 'child' && task.status === 'pending'}}">
+      <button class="submit-btn" catchtap="onSubmit">去完成</button>
+    </block>
+
+    <!-- 家长视角：孩子已提交，显示审核按钮 -->
+    <block wx:elif="{{role === 'parent' && task.status === 'submitted'}}">
+      <view class="review-btns">
+        <button class="reject-btn" catchtap="onReject">驳回</button>
+        <button class="approve-btn" catchtap="onApprove">通过</button>
+      </view>
+    </block>
+
+    <!-- 家长视角：待完成，只显示积分 -->
+    <block wx:else>
+      <text class="task-points">+{{task.points}}</text>
+    </block>
   </view>
 </view>
