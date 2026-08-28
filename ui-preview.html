@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小小成就家 — UI 预览</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>">
+<style>
+  :root {
+    --bg: #F5F5F5;
+    --card: #FFFFFF;
+    --card-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    --text: #2D3436;
+    --text-secondary: #636E72;
+    --text-muted: #B2BEC3;
+    --border: #F0F0F0;
+    --accent: #FF7A59;
+    --accent-light: #FFF5F2;
+    --success: #06D6A0;
+    --success-light: rgba(6,214,160,0.12);
+    --danger: #E74C3C;
+    --danger-light: rgba(231,76,60,0.06);
+    --warning-bg: #FFFDE7;
+    --warning-border: #FFD54F;
+    --warning-text: #F57F17;
+    --parent-gradient: linear-gradient(135deg, #E3F2FD, #BBDEFB);
+    --parent-border: #90CAF9;
+    --child-gradient: linear-gradient(135deg, #FFF3E0, #FFE0B2);
+    --child-border: #FFCC80;
+    --header-gradient: linear-gradient(135deg, #FF7A59, #FF9A76);
+    --tabbar-bg: #FFFFFF;
+    --tabbar-border: #E8E8E8;
+    --tabbar-active: #FF7A59;
+    --tabbar-inactive: #999999;
+    --pill-on-bg: rgba(6,214,160,0.12);
+    --pill-on-color: #06D6A0;
+    --pill-off-bg: #F0F0F0;
+    --pill-off-color: #636E72;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1A1A2E;
+      --card: #16213E;
+      --card-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      --text: #EAEAEA;
+      --text-secondary: #A0A0B0;
+      --text-muted: #5A5A6E;
+      --border: #2A2A40;
+      --accent-light: rgba(255,122,89,0.15);
+      --success-light: rgba(6,214,160,0.15);
+      --danger-light: rgba(231,76,60,0.12);
+      --warning-bg: rgba(255,213,79,0.1);
+      --warning-border: #5D4E00;
+      --warning-text: #FFD54F;
+      --parent-gradient: linear-gradient(135deg, #1A237E, #283593);
+      --parent-border: #3949AB;
+      --child-gradient: linear-gradient(135deg, #3E2723, #4E342E);
+      --child-border: #6D4C41;
+      --header-gradient: linear-gradient(135deg, #D84315, #E64A19);
+      --tabbar-bg: #16213E;
+      --tabbar-border: #2A2A40;
+      --pill-on-bg: rgba(6,214,160,0.2);
+      --pill-off-bg: #2A2A40;
+      --pill-off-color: #7A7A8E;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #1A1A2E;
+    --card: #16213E;
+    --card-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    --text: #EAEAEA;
+    --text-secondary: #A0A0B0;
+    --text-muted: #5A5A6E;
+    --border: #2A2A40;
+    --accent-light: rgba(255,122,89,0.15);
+    --success-light: rgba(6,214,160,0.15);
+    --danger-light: rgba(231,76,60,0.12);
+    --warning-bg: rgba(255,213,79,0.1);
+    --warning-border: #5D4E00;
+    --warning-text: #FFD54F;
+    --parent-gradient: linear-gradient(135deg, #1A237E, #283593);
+    --parent-border: #3949AB;
+    --child-gradient: linear-gradient(135deg, #3E2723, #4E342E);
+    --child-border: #6D4C41;
+    --header-gradient: linear-gradient(135deg, #D84315, #E64A19);
+    --tabbar-bg: #16213E;
+    --tabbar-border: #2A2A40;
+    --pill-on-bg: rgba(6,214,160,0.2);
+    --pill-off-bg: #2A2A40;
+    --pill-off-color: #7A7A8E;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 16px 80px;
+    gap: 40px;
+    min-height: 100vh;
+  }
+
+  .page-title {
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .page-title h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--text);
+    text-wrap: balance;
+  }
+  .page-title p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-top: 6px;
+  }
+
+  .phone-frame {
+    width: 375px;
+    max-width: 100%;
+    background: var(--bg);
+    border-radius: 32px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12), 0 0 0 1px rgba(0,0,0,0.05);
+    position: relative;
+  }
+
+  .phone-header {
+    background: var(--header-gradient);
+    padding: 12px 16px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+
+  .switch-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 5px 12px;
+    color: #fff;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .switch-btn .avatar { font-size: 18px; }
+
+  .phone-body {
+    padding: 0 12px 12px;
+    overflow-y: auto;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+    margin: 20px 0 8px;
+    padding-left: 4px;
+  }
+
+  /* ── Card ── */
+  .card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: var(--card-shadow);
+  }
+
+  /* ── Growth Stats ── */
+  .growth-header {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+  .growth-stats {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+  }
+  .growth-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+  }
+  .growth-stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+  }
+  .growth-stat-label {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+  }
+  .growth-divider {
+    width: 1px;
+    height: 32px;
+    background: var(--border);
+  }
+
+  /* ── Review Cards ── */
+  .review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .review-header-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .review-badge {
+    font-size: 11px;
+    color: var(--accent);
+    background: var(--accent-light);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 500;
+  }
+  .review-card {
+    background: #FAFAFA;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 8px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .review-card { background: #1E2A4A; }
+  }
+  :root[data-theme="dark"] .review-card { background: #1E2A4A; }
+
+  .review-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .review-child {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+  .review-points {
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .review-task {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 10px;
+  }
+  .review-task-icon { font-size: 16px; }
+  .review-task-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .review-actions {
+    display: flex;
+    gap: 8px;
+  }
+  .btn-reject {
+    flex: 1;
+    height: 34px;
+    border: 1px solid rgba(231,76,60,0.3);
+    background: var(--danger-light);
+    color: var(--danger);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .btn-approve {
+    flex: 1;
+    height: 34px;
+    border: none;
+    background: linear-gradient(135deg, #06D6A0, #00B894);
+    color: #fff;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  /* ── Task Card ── */
+  .task-card {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    background: var(--card);
+    border-radius: 12px;
+    margin-bottom: 8px;
+    box-shadow: var(--card-shadow);
+  }
+  .task-card.completed { opacity: 0.55; }
+  .task-icon-box {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    background: var(--accent-light);
+    border-radius: 10px;
+    margin-right: 10px;
+    flex-shrink: 0;
+  }
+  .task-content { flex: 1; min-width: 0; }
+  .task-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .task-card.completed .task-title {
+    text-decoration: line-through;
+    color: var(--text-muted);
+  }
+  .task-status {
+    font-size: 11px;
+    margin-top: 1px;
+  }
+  .task-status.submitted { color: #FFD166; }
+  .task-status.confirmed { color: var(--success); }
+  .task-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 8px;
+  }
+  .task-points {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--success);
+  }
+  .task-card.completed .task-points { color: var(--text-secondary); }
+  .task-check {
+    width: 26px;
+    height: 26px;
+    background: var(--success);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 13px;
+    font-weight: bold;
+  }
+  .task-pending-icon {
+    width: 26px;
+    height: 26px;
+    background: #FFD166;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+  }
+  .btn-submit {
+    font-size: 12px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 5px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 500;
+  }
+
+  /* ── CTA Bar ── */
+  .cta-bar {
+    background: var(--header-gradient);
+    border-radius: 10px;
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .cta-text { font-size: 14px; font-weight: 600; color: #fff; }
+  .cta-hint { font-size: 11px; color: rgba(255,255,255,0.8); }
+
+  /* ── TabBar ── */
+  .tabbar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 56px;
+    background: var(--tabbar-bg);
+    border-top: 1px solid var(--tabbar-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    z-index: 10;
+  }
+  .tab-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    cursor: pointer;
+    flex: 1;
+  }
+  .tab-icon { font-size: 22px; }
+  .tab-text { font-size: 10px; color: var(--tabbar-inactive); }
+  .tab-item.active .tab-text { color: var(--tabbar-active); font-weight: 600; }
+
+  /* ── Manage Menu ── */
+  .menu-item {
+    display: flex;
+    align-items: center;
+    padding: 14px 16px;
+    background: var(--card);
+    border-radius: 14px;
+    margin-bottom: 8px;
+    box-shadow: var(--card-shadow);
+    cursor: pointer;
+  }
+  .menu-icon-box {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    background: var(--accent-light);
+    border-radius: 12px;
+    margin-right: 12px;
+    flex-shrink: 0;
+  }
+  .menu-info { flex: 1; min-width: 0; }
+  .menu-title { font-size: 15px; font-weight: 500; display: block; }
+  .menu-desc { font-size: 12px; color: var(--text-secondary); display: block; }
+  .chevron {
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-left: 8px;
+  }
+  .chevron::after {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-top: 2px solid var(--text-muted);
+    border-right: 2px solid var(--text-muted);
+    transform: rotate(45deg);
+    border-radius: 1px;
+  }
+
+  /* ── Profile Picker ── */
+  .picker-bg {
+    background: linear-gradient(180deg, #FF7A59 0%, #FF9A76 35%, var(--bg) 35%);
+    padding: 40px 0 20px;
+  }
+  .picker-header {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  .picker-icon { font-size: 48px; }
+  .picker-family {
+    display: block;
+    font-size: 20px;
+    font-weight: 600;
+    color: #fff;
+    margin-top: 4px;
+  }
+  .picker-hint {
+    display: block;
+    font-size: 13px;
+    color: rgba(255,255,255,0.8);
+    margin-top: 4px;
+  }
+  .picker-grid {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding: 0 24px;
+  }
+  .picker-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+  .picker-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    position: relative;
+    transition: transform 0.15s;
+  }
+  .picker-avatar:active { transform: scale(0.92); }
+  .picker-avatar.parent {
+    background: var(--parent-gradient);
+    border: 2px solid var(--parent-border);
+  }
+  .picker-avatar.child {
+    background: var(--child-gradient);
+    border: 2px solid var(--child-border);
+  }
+  .picker-lock {
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    font-size: 12px;
+  }
+  .picker-name { font-size: 14px; font-weight: 500; color: #fff; }
+  .picker-role {
+    font-size: 10px;
+    color: rgba(255,255,255,0.7);
+    background: rgba(255,255,255,0.2);
+    padding: 1px 8px;
+    border-radius: 10px;
+  }
+  .picker-footer {
+    text-align: center;
+    padding: 24px;
+  }
+  .btn-logout {
+    width: 100%;
+    max-width: 280px;
+    height: 40px;
+    border: 1px solid rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.7);
+    border-radius: 20px;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  /* ── Pill Toggle ── */
+  .pill-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .pill-toggle.on { background: var(--pill-on-bg); color: var(--pill-on-color); }
+  .pill-toggle.off { background: var(--pill-off-bg); color: var(--pill-off-color); }
+
+  /* ── Danger Zone ── */
+  .danger-zone {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  .btn-danger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--card);
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: var(--card-shadow);
+    color: var(--danger);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  /* ── Views Container ── */
+  .views {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    justify-content: center;
+    width: 100%;
+    max-width: 1200px;
+  }
+  .view-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .view-label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-secondary);
+  }
+</style>
+</head>
+<body>
+
+<div class="page-title">
+  <h1>🏠 小小成就家</h1>
+  <p>家庭儿童成长激励小程序 — UI 预览</p>
+</div>
+
+<div class="views">
+
+  <!-- ═══ 首页（家长视角） ═══ -->
+  <div class="view-group">
+    <span class="view-label">首页 · 家长视角</span>
+    <div class="phone-frame">
+      <div class="phone-header">
+        <div class="switch-btn">
+          <span class="avatar">👨</span>
+          <span>爸爸</span>
+          <span>切换 ▾</span>
+        </div>
+      </div>
+      <div class="phone-body" style="padding-bottom: 68px;">
+
+        <!-- 待审核任务 -->
+        <div class="section-label">待审核任务</div>
+        <div class="card">
+          <div class="review-header">
+            <div class="review-header-left">📋 待审核任务</div>
+            <span class="review-badge">2个</span>
+          </div>
+          <div class="review-card">
+            <div class="review-card-top">
+              <div class="review-child"><span>👦</span><span>小明</span></div>
+              <span class="review-points">+10分</span>
+            </div>
+            <div class="review-task">
+              <span class="review-task-icon">⭐</span>
+              <span class="review-task-title">整理房间</span>
+            </div>
+            <div class="review-actions">
+              <button class="btn-reject">驳回</button>
+              <button class="btn-approve">通过</button>
+            </div>
+          </div>
+          <div class="review-card">
+            <div class="review-card-top">
+              <div class="review-child"><span>👧</span><span>小红</span></div>
+              <span class="review-points">+10分</span>
+            </div>
+            <div class="review-task">
+              <span class="review-task-icon">📚</span>
+              <span class="review-task-title">阅读30分钟</span>
+            </div>
+            <div class="review-actions">
+              <button class="btn-reject">驳回</button>
+              <button class="btn-approve">通过</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 本周成长 -->
+        <div class="section-label">本周成长</div>
+        <div class="card">
+          <div class="growth-header">🌱 本周成长</div>
+          <div class="growth-stats">
+            <div class="growth-stat">
+              <span class="growth-stat-value">12</span>
+              <span class="growth-stat-label">完成任务</span>
+            </div>
+            <div class="growth-divider"></div>
+            <div class="growth-stat">
+              <span class="growth-stat-value">86</span>
+              <span class="growth-stat-label">获得积分</span>
+            </div>
+            <div class="growth-divider"></div>
+            <div class="growth-stat">
+              <span class="growth-stat-value">18</span>
+              <span class="growth-stat-label">今日任务</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 今日任务 -->
+        <div class="section-label">今日任务</div>
+        <div class="task-card">
+          <div class="task-icon-box">🏠</div>
+          <div class="task-content">
+            <div class="task-title">整理房间</div>
+          </div>
+          <div class="task-right">
+            <span class="task-points">+10</span>
+          </div>
+        </div>
+        <div class="task-card">
+          <div class="task-icon-box">📚</div>
+          <div class="task-content">
+            <div class="task-title">阅读30分钟</div>
+            <div class="task-status submitted">等待确认</div>
+          </div>
+          <div class="task-right">
+            <span class="task-points">+10</span>
+            <span class="task-pending-icon">⏳</span>
+          </div>
+        </div>
+        <div class="task-card completed">
+          <div class="task-icon-box">🏃</div>
+          <div class="task-content">
+            <div class="task-title">运动30分钟</div>
+          </div>
+          <div class="task-right">
+            <span class="task-points">+20</span>
+            <span class="task-check">✓</span>
+          </div>
+        </div>
+
+      </div>
+      <div class="tabbar">
+        <div class="tab-item active"><span class="tab-icon">🏠</span><span class="tab-text">首页</span></div>
+        <div class="tab-item"><span class="tab-icon">🎁</span><span class="tab-text">奖励商城</span></div>
+        <div class="tab-item"><span class="tab-icon">🏆</span><span class="tab-text">家庭榜</span></div>
+        <div class="tab-item"><span class="tab-icon">⚙️</span><span class="tab-text">管理</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 首页（孩子视角） ═══ -->
+  <div class="view-group">
+    <span class="view-label">首页 · 孩子视角</span>
+    <div class="phone-frame">
+      <div class="phone-header">
+        <div class="switch-btn">
+          <span class="avatar">👦</span>
+          <span>小明</span>
+          <span>切换 ▾</span>
+        </div>
+      </div>
+      <div class="phone-body" style="padding-bottom: 68px;">
+
+        <div class="section-label">今日任务</div>
+        <div class="cta-bar">
+          <span class="cta-text">🎯 3 个任务待完成</span>
+          <span class="cta-hint">点击「去完成」提交任务</span>
+        </div>
+
+        <div class="task-card">
+          <div class="task-icon-box">🏠</div>
+          <div class="task-content">
+            <div class="task-title">整理房间</div>
+          </div>
+          <div class="task-right">
+            <span class="task-points">+10</span>
+            <button class="btn-submit">去完成</button>
+          </div>
+        </div>
+        <div class="task-card">
+          <div class="task-icon-box">📚</div>
+          <div class="task-content">
+            <div class="task-title">阅读30分钟</div>
+            <div class="task-status submitted">已提交，等待确认</div>
+          </div>
+          <div class="task-right">
+            <span class="task-points">+10</span>
+            <span class="task-pending-icon">⏳</span>
+          </div>
+        </div>
+        <div class="task-card completed">
+          <div class="task-icon-box">🏃</div>
+          <div class="task-content">
+            <div class="task-title">运动30分钟</div>
+          </div>
+          <div class="task-right">
+            <span class="task-points">+20</span>
+            <span class="task-check">✓</span>
+          </div>
+        </div>
+
+      </div>
+      <div class="tabbar">
+        <div class="tab-item active"><span class="tab-icon">🏠</span><span class="tab-text">首页</span></div>
+        <div class="tab-item"><span class="tab-icon">🎁</span><span class="tab-text">奖励商城</span></div>
+        <div class="tab-item"><span class="tab-icon">🏆</span><span class="tab-text">家庭榜</span></div>
+        <div class="tab-item"><span class="tab-icon">👤</span><span class="tab-text">我的</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 管理页 ═══ -->
+  <div class="view-group">
+    <span class="view-label">管理页 · 家长</span>
+    <div class="phone-frame">
+      <div class="phone-header">
+        <div class="switch-btn">
+          <span class="avatar">👨</span>
+          <span>爸爸</span>
+          <span>切换 ▾</span>
+        </div>
+      </div>
+      <div class="phone-body" style="padding-bottom: 68px;">
+
+        <div class="menu-item">
+          <div class="menu-icon-box">📋</div>
+          <div class="menu-info">
+            <span class="menu-title">任务配置</span>
+            <span class="menu-desc">管理孩子的任务</span>
+          </div>
+          <div class="chevron"></div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-icon-box">🎁</div>
+          <div class="menu-info">
+            <span class="menu-title">奖励配置</span>
+            <span class="menu-desc">管理可兑换奖励</span>
+          </div>
+          <div class="chevron"></div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-icon-box">⚠️</div>
+          <div class="menu-info">
+            <span class="menu-title">惩罚管理</span>
+            <span class="menu-desc">配置惩罚项并触发扣分</span>
+          </div>
+          <div class="chevron"></div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-icon-box">👨‍👩‍👧‍👦</div>
+          <div class="menu-info">
+            <span class="menu-title">成员管理</span>
+            <span class="menu-desc">添加/编辑家庭成员</span>
+          </div>
+          <div class="chevron"></div>
+        </div>
+
+        <div class="danger-zone">
+          <div class="btn-danger">🗑️ 清除测试数据</div>
+        </div>
+
+      </div>
+      <div class="tabbar">
+        <div class="tab-item"><span class="tab-icon">🏠</span><span class="tab-text">首页</span></div>
+        <div class="tab-item"><span class="tab-icon">🎁</span><span class="tab-text">奖励商城</span></div>
+        <div class="tab-item"><span class="tab-icon">🏆</span><span class="tab-text">家庭榜</span></div>
+        <div class="tab-item active"><span class="tab-icon">⚙️</span><span class="tab-text">管理</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 身份选择页 ═══ -->
+  <div class="view-group">
+    <span class="view-label">身份选择页</span>
+    <div class="phone-frame">
+      <div class="picker-bg">
+        <div class="picker-header">
+          <div class="picker-icon">🏠</div>
+          <span class="picker-family">快乐成长之家</span>
+          <span class="picker-hint">请选择你的身份</span>
+        </div>
+        <div class="picker-grid">
+          <div class="picker-item">
+            <div class="picker-avatar parent">👨<span class="picker-lock">🔒</span></div>
+            <span class="picker-name">爸爸</span>
+            <span class="picker-role">家长</span>
+          </div>
+          <div class="picker-item">
+            <div class="picker-avatar child">👦</div>
+            <span class="picker-name">小明</span>
+          </div>
+          <div class="picker-item">
+            <div class="picker-avatar child">👧</div>
+            <span class="picker-name">小红</span>
+          </div>
+        </div>
+        <div class="picker-footer">
+          <button class="btn-logout">退出登录</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
