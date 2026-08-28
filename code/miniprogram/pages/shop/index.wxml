@@ -22,9 +22,9 @@
         <text class="reward-cost">{{item.costPoints}} 积分</text>
       </view>
       <view class="reward-action">
-        <text class="redeem-btn {{currentMember.points >= item.costPoints ? 'can-redeem' : 'cannot-redeem'}}">
+        <view class="redeem-btn {{currentMember.points >= item.costPoints ? 'can-redeem' : 'cannot-redeem'}}">
           {{currentMember.points >= item.costPoints ? '兑换' : '积分不足'}}
-        </text>
+        </view>
       </view>
     </view>
   </view>

@@ -72,18 +72,23 @@
 }
 
 .redeem-btn {
-  font-size: 26rpx;
-  padding: 12rpx 28rpx;
-  border-radius: 32rpx;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
   font-weight: 500;
+  padding: 10rpx 28rpx;
+  border-radius: 999rpx;
+  white-space: nowrap;
+  line-height: 1.4;
 }
 
 .can-redeem {
-  background: #FF7A59;
+  background: linear-gradient(135deg, #FF7A59 0%, #FF9A76 100%);
   color: #FFFFFF;
 }
 
 .cannot-redeem {
   background: #F0F0F0;
-  color: #636E72;
+  color: #B2BEC3;
 }
