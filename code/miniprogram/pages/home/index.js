@@ -27,6 +27,8 @@ Page({
     isParent: false,
     // 当前会话角色
     role: 'parent',
+    // 待审核任务（家长视角）
+    pendingReviews: [],
     // 邀请码加入
     showJoinForm: false,
     inviteCode: ''
@@ -49,6 +51,8 @@ Page({
       }
       session.touch();
       this.setData({ role: app.globalData.currentMemberRole || 'parent' });
+      // 主动刷新自定义 tabBar（微信框架不会自动刷新）
+      this.getTabBar && this.getTabBar().updateTabList();
       this.loadData();
     } else if (!this.data.isLoggedIn) {
       this.initApp();
@@ -113,11 +117,16 @@ Page({
     session.touch();
     showLoading();
     try {
-      await Promise.all([
+      const promises = [
         this.loadMembers(),
         this.loadTodayTasks(),
         this.loadRankingPreview()
-      ]);
+      ];
+      // 家长视角：加载所有孩子的待审核任务
+      if (this.data.role === 'parent' || this.data.role === 'grandparent') {
+        promises.push(this.loadPendingReviews());
+      }
+      await Promise.all(promises);
     } catch (err) {
       console.error('加载数据失败:', err);
     }
@@ -193,6 +202,58 @@ Page({
     }
   },
 
+  // 加载所有孩子的待审核任务
+  async loadPendingReviews() {
+    try {
+      const today = formatDate(new Date());
+      const db = wx.cloud.database();
+
+      // 查询今日所有 submitted 状态的任务记录
+      const { data: records } = await db.collection('task_records')
+        .where({
+          familyId: app.globalData.familyId,
+          date: today,
+          status: 'submitted'
+        })
+        .get();
+
+      if (records.length === 0) {
+        this.setData({ pendingReviews: [] });
+        return;
+      }
+
+      // 获取成员列表（用于显示孩子名字）
+      const membersRes = await getFamilyMembers(app.globalData.familyId);
+      const memberMap = {};
+      if (membersRes.success) {
+        membersRes.members.forEach(m => { memberMap[m._id] = m; });
+      }
+
+      // 获取任务列表（用于显示任务标题和积分）
+      const { data: tasks } = await db.collection('tasks')
+        .where({ familyId: app.globalData.familyId, status: 'enabled' })
+        .get();
+      const taskMap = {};
+      tasks.forEach(t => { taskMap[t._id] = t; });
+
+      // 组装审核列表
+      const reviews = records
+        .filter(r => taskMap[r.taskId] && memberMap[r.memberId])
+        .map(r => ({
+          ...r,
+          taskTitle: taskMap[r.taskId].title,
+          taskPoints: taskMap[r.taskId].points,
+          taskIcon: taskMap[r.taskId].icon || '⭐',
+          childName: memberMap[r.memberId].name,
+          childAvatar: memberMap[r.memberId].avatar || '👦'
+        }));
+
+      this.setData({ pendingReviews: reviews });
+    } catch (err) {
+      console.error('加载待审核任务失败:', err);
+    }
+  },
+
   // 切换身份（登出 + 跳转身份选择页）
   onSwitchIdentity() {
     session.logoutAndRedirect();
@@ -262,7 +323,51 @@ Page({
     }
   },
 
+  // 家长：审核列表中通过
+  async onReviewApprove(e) {
+    session.touch();
+    const { record } = e.currentTarget.dataset;
+    try {
+      const result = await confirmTask(
+        record._id,
+        app.globalData.familyId,
+        record.memberId,
+        record.taskId,
+        record.taskPoints
+      );
+      if (result.success) {
+        showToast(`已通过 +${record.taskPoints}积分`);
+        await this.loadData();
+      } else {
+        showToast(result.error || '操作失败');
+      }
+    } catch (err) {
+      showToast('操作失败');
+    }
+  },
+
+  // 家长：审核列表中驳回
+  async onReviewReject(e) {
+    session.touch();
+    const { record } = e.currentTarget.dataset;
+    try {
+      const result = await rejectTask(record._id, app.globalData.familyId);
+      if (result.success) {
+        showToast('已驳回');
+        await this.loadData();
+      } else {
+        showToast(result.error || '操作失败');
+      }
+    } catch (err) {
+      showToast('操作失败');
+    }
+  },
+
   noop() {},
+
+  goToReviewAll() {
+    showToast('更多待审核任务开发中');
+  },
 
   showJoinModal() {
     this.setData({ showJoinForm: true, inviteCode: '' });

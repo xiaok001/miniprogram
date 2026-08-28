@@ -227,24 +227,217 @@
   font-weight: bold;
 }
 
-/* 积分展示区 */
-.points-section {
-  margin: -40rpx 24rpx 24rpx;
+/* ── 待审核任务模块 ── */
+
+.review-section {
+  margin: 24rpx 24rpx 0;
   background: #FFFFFF;
   border-radius: 24rpx;
-  padding: 32rpx;
-  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+  padding: 28rpx 24rpx 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
 }
 
-.member-greeting {
-  text-align: center;
-  margin-bottom: 8rpx;
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
 }
 
-.greeting-text {
+.review-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.review-header-icon {
   font-size: 32rpx;
+}
+
+.review-header-title {
+  font-size: 30rpx;
   font-weight: 600;
   color: #2D3436;
+}
+
+.review-header-badge {
+  font-size: 22rpx;
+  color: #FF7A59;
+  background: rgba(255, 122, 89, 0.1);
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+  font-weight: 500;
+}
+
+.review-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.review-card {
+  background: #FAFAFA;
+  border-radius: 16rpx;
+  padding: 20rpx 20rpx 16rpx;
+  border: 1rpx solid #F0F0F0;
+}
+
+.review-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.review-child-info {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.review-child-avatar {
+  font-size: 28rpx;
+}
+
+.review-child-name {
+  font-size: 24rpx;
+  color: #636E72;
+  font-weight: 500;
+}
+
+.review-card-points {
+  font-size: 24rpx;
+  color: #FF7A59;
+  font-weight: 600;
+}
+
+.review-card-task {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  margin-bottom: 16rpx;
+}
+
+.review-card-icon {
+  font-size: 28rpx;
+  flex-shrink: 0;
+}
+
+.review-card-title {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #2D3436;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+}
+
+.review-card-actions {
+  display: flex;
+  gap: 16rpx;
+}
+
+.btn-review-reject {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  height: 64rpx;
+  line-height: 64rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #E74C3C;
+  background: rgba(231, 76, 60, 0.06);
+  border: 2rpx solid rgba(231, 76, 60, 0.3);
+  border-radius: 12rpx;
+  text-align: center;
+}
+
+.btn-review-reject::after {
+  border: none;
+}
+
+.btn-review-approve {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  height: 64rpx;
+  line-height: 64rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #06D6A0 0%, #00B894 100%);
+  border: none;
+  border-radius: 12rpx;
+  text-align: center;
+}
+
+.btn-review-approve::after {
+  border: none;
+}
+
+.review-more {
+  text-align: center;
+  padding: 16rpx 0 4rpx;
+}
+
+.review-more-text {
+  font-size: 24rpx;
+  color: #FF7A59;
+  font-weight: 500;
+}
+
+/* ── 本周成长概览 ── */
+
+.growth-section {
+  margin: 24rpx 24rpx 0;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 28rpx 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.growth-header {
+  margin-bottom: 20rpx;
+}
+
+.growth-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #2D3436;
+}
+
+.growth-stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.growth-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.growth-stat-value {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #FF7A59;
+  line-height: 1.2;
+}
+
+.growth-stat-label {
+  font-size: 22rpx;
+  color: #636E72;
+  margin-top: 6rpx;
+}
+
+.growth-divider {
+  width: 1rpx;
+  height: 48rpx;
+  background: #F0F0F0;
 }
 
 /* 通用 section */

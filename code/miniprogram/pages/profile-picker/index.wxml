@@ -28,4 +28,28 @@
   <view class="picker-empty" wx:else>
     <text class="picker-empty-text">暂无家庭成员</text>
   </view>
+
+  <!-- PIN 验证弹窗 -->
+  <view class="pin-mask" wx:if="{{showPinModal}}" bindtap="hidePinModal">
+    <view class="pin-modal" catchtap="noop">
+      <text class="pin-title">🔐 身份验证</text>
+      <text class="pin-desc">请输入{{pendingMember.name}}的 PIN 码</text>
+      <view class="pin-dots">
+        <view class="pin-dot {{pinValue.length >= 1 ? 'filled' : ''}}"></view>
+        <view class="pin-dot {{pinValue.length >= 2 ? 'filled' : ''}}"></view>
+        <view class="pin-dot {{pinValue.length >= 3 ? 'filled' : ''}}"></view>
+        <view class="pin-dot {{pinValue.length >= 4 ? 'filled' : ''}}"></view>
+      </view>
+      <input
+        class="pin-input"
+        type="number"
+        maxlength="4"
+        focus="{{showPinModal}}"
+        value="{{pinValue}}"
+        bindinput="onPinInput"
+        bindconfirm="doVerifyPin"
+      />
+      <button class="pin-cancel" bindtap="hidePinModal">取消</button>
+    </view>
+  </view>
 </view>

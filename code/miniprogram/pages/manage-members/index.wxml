@@ -43,9 +43,12 @@
           {{item.wechatOpenId ? '已绑定微信' : '未绑定微信'}}
         </text>
       </view>
-      <view class="member-actions" wx:if="{{!item.wechatOpenId}}">
-        <button class="invite-btn" data-member="{{item}}" bindtap="generateInviteCode">
+      <view class="member-actions">
+        <button wx:if="{{!item.wechatOpenId}}" class="invite-btn" data-member="{{item}}" bindtap="generateInviteCode">
           生成绑定码
+        </button>
+        <button wx:if="{{item.role === 'parent' || item.role === 'grandparent'}}" class="pin-btn {{item.pinHash ? 'pin-set' : ''}}" data-member="{{item}}" bindtap="showSetPin">
+          {{item.pinHash ? '已设PIN' : '设置PIN'}}
         </button>
       </view>
     </view>
@@ -107,6 +110,21 @@
       <view class="modal-actions">
         <button class="btn-secondary" bindtap="hideAddForm">取消</button>
         <button class="btn-primary" bindtap="addMember">添加</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 设置 PIN 弹窗 -->
+  <view class="modal-mask" wx:if="{{showPinForm}}" bindtap="hidePinForm">
+    <view class="modal-content" catchtap="noop">
+      <text class="modal-title">设置 PIN 码</text>
+      <text class="modal-subtitle">为 {{pinTarget.name}} 设置 4 位数字 PIN，切换身份时需要验证</text>
+      <view class="form-group">
+        <input class="form-input pin-input-field" type="number" maxlength="4" placeholder="输入 4 位数字" value="{{pinInput}}" bindinput="onPinInput" />
+      </view>
+      <view class="modal-actions">
+        <button class="btn-secondary" bindtap="hidePinForm">取消</button>
+        <button class="btn-primary" bindtap="submitPin">确认设置</button>
       </view>
     </view>
   </view>

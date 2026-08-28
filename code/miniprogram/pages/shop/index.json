@@ -1,7 +1,6 @@
 {
   "usingComponents": {
-    "empty-state": "../../components/empty-state/index",
-    "tab-bar": "../../components/tab-bar/index"
+    "empty-state": "../../components/empty-state/index"
   },
   "navigationBarTitleText": "奖励商城"
 }

@@ -70,10 +70,12 @@ function checkExpired() {
 }
 
 /**
- * 跳转到身份选择页（使用 reLaunch 防止返回）
+ * 跳转到身份选择页（延迟执行，避免在 onShow 中与页面栈冲突）
  */
 function goToPicker() {
-  wx.reLaunch({ url: '/pages/profile-picker/index' });
+  setTimeout(() => {
+    wx.reLaunch({ url: '/pages/profile-picker/index' });
+  }, 50);
 }
 
 /**

@@ -1,6 +1,4 @@
 {
-  "usingComponents": {
-    "tab-bar": "../../components/tab-bar/index"
-  },
+  "usingComponents": {},
   "navigationBarTitleText": "管理"
 }

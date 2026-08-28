@@ -1,6 +1,6 @@
 const app = getApp();
 const { showLoading, hideLoading, showToast, showSuccess } = require('../../utils/util');
-const { getFamilyMembers, addMember } = require('../../utils/db');
+const { getFamilyMembers, addMember, setPin } = require('../../utils/db');
 const session = require('../../utils/session');
 
 Page({
@@ -21,7 +21,11 @@ Page({
       { value: 'parent', label: '家长', avatars: ['👨', '👩', '🧑', '👤'] },
       { value: 'grandparent', label: '长辈', avatars: ['👴', '👵', '🧓', '🤶'] },
       { value: 'child', label: '孩子', avatars: ['👦', '👧', '🧒', '👶', '🦸', '🧙', '🤴', '👸', '🧑‍🎓', '🧑‍🚀'] }
-    ]
+    ],
+    // PIN 设置
+    showPinForm: false,
+    pinTarget: null,
+    pinInput: ''
   },
 
   onLoad(options) {
@@ -114,6 +118,48 @@ Page({
 
   hideAddForm() {
     this.setData({ showAddForm: false });
+  },
+
+  showSetPin(e) {
+    const { member } = e.currentTarget.dataset;
+    this.setData({
+      showPinForm: true,
+      pinTarget: member,
+      pinInput: ''
+    });
+  },
+
+  hidePinForm() {
+    this.setData({ showPinForm: false, pinTarget: null, pinInput: '' });
+  },
+
+  onPinInput(e) {
+    const value = e.detail.value.replace(/\D/g, '').slice(0, 4);
+    this.setData({ pinInput: value });
+  },
+
+  async submitPin() {
+    const { pinInput, pinTarget } = this.data;
+    if (!pinInput || pinInput.length !== 4) {
+      showToast('请输入 4 位数字 PIN');
+      return;
+    }
+
+    showLoading('设置中...');
+    try {
+      const result = await setPin(pinInput);
+      hideLoading();
+      if (result.success) {
+        showToast('PIN 已设置');
+        this.setData({ showPinForm: false });
+        await this.loadMembers();
+      } else {
+        showToast(result.error || '设置失败');
+      }
+    } catch (err) {
+      hideLoading();
+      showToast('设置失败');
+    }
   },
 
   onNameInput(e) {

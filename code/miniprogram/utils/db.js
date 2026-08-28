@@ -288,6 +288,22 @@ async function getMyFamily() {
   return result;
 }
 
+async function setPin(pin) {
+  const { result } = await wx.cloud.callFunction({
+    name: 'handleAuth',
+    data: { action: 'setPin', pin }
+  });
+  return result;
+}
+
+async function verifyPin(memberId, pin) {
+  const { result } = await wx.cloud.callFunction({
+    name: 'handleAuth',
+    data: { action: 'verifyPin', memberId, pin }
+  });
+  return result;
+}
+
 // ========== 保留云函数：任务记录（涉及积分） ==========
 
 async function submitTask(taskId, memberId, familyId, date) {
@@ -357,6 +373,8 @@ module.exports = {
   _,
   clearAllCache,
   getMyFamily,
+  setPin,
+  verifyPin,
   getFamilyMembers,
   addMember,
   getTodayTasks,

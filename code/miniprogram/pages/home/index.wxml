@@ -54,16 +54,68 @@
       <text class="guide-arrow">></text>
     </view>
 
-    <!-- 积分展示区 -->
-    <view class="points-section">
-      <view class="member-greeting">
-        <text class="greeting-text">{{currentMember.name}}的成长空间</text>
+    <!-- 待审核任务（家长视角） -->
+    <view class="review-section" wx:if="{{role !== 'child' && pendingReviews.length > 0}}">
+      <view class="review-header">
+        <view class="review-header-left">
+          <text class="review-header-icon">📋</text>
+          <text class="review-header-title">待审核任务</text>
+        </view>
+        <text class="review-header-badge">{{pendingReviews.length}}个</text>
       </view>
-      <point-display
-        points="{{currentMember.points || 0}}"
-        weeklyAdd="{{weeklyPoints}}"
-        size="large"
-      />
+
+      <view class="review-cards">
+        <view class="review-card" wx:for="{{pendingReviews}}" wx:key="_id" wx:if="{{index < 3}}">
+          <!-- 顶部：孩子信息 + 积分 -->
+          <view class="review-card-top">
+            <view class="review-child-info">
+              <text class="review-child-avatar">{{item.childAvatar}}</text>
+              <text class="review-child-name">{{item.childName}}</text>
+            </view>
+            <text class="review-card-points">+{{item.taskPoints}}分</text>
+          </view>
+
+          <!-- 任务名称 -->
+          <view class="review-card-task">
+            <text class="review-card-icon">{{item.taskIcon}}</text>
+            <text class="review-card-title">{{item.taskTitle}}</text>
+          </view>
+
+          <!-- 操作按钮 -->
+          <view class="review-card-actions">
+            <button class="btn-review-reject" data-record="{{item}}" bindtap="onReviewReject">驳回</button>
+            <button class="btn-review-approve" data-record="{{item}}" bindtap="onReviewApprove">通过</button>
+          </view>
+        </view>
+      </view>
+
+      <!-- 超过3条时显示查看全部 -->
+      <view class="review-more" wx:if="{{pendingReviews.length > 3}}" bindtap="goToReviewAll">
+        <text class="review-more-text">查看全部 {{pendingReviews.length}} 项</text>
+      </view>
+    </view>
+
+    <!-- 本周成长概览 -->
+    <view class="growth-section">
+      <view class="growth-header">
+        <text class="growth-title">🌱 本周成长</text>
+      </view>
+      <view class="growth-stats">
+        <view class="growth-stat">
+          <text class="growth-stat-value">{{completedCount}}</text>
+          <text class="growth-stat-label">完成任务</text>
+        </view>
+        <view class="growth-divider"></view>
+        <view class="growth-stat">
+          <text class="growth-stat-value">{{weeklyPoints}}</text>
+          <text class="growth-stat-label">获得积分</text>
+        </view>
+        <view class="growth-divider"></view>
+        <view class="growth-stat">
+          <text class="growth-stat-value">{{totalTasks}}</text>
+          <text class="growth-stat-label">今日任务</text>
+        </view>
+      </view>
     </view>
 
     <!-- 今日任务 -->
@@ -146,4 +198,4 @@
   </view>
 </view>
 
-<tab-bar current="home" />
+<custom-tab-bar current="home" />

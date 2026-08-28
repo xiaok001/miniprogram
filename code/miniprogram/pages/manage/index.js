@@ -30,6 +30,9 @@ Page({
       }
     });
 
+    // 主动刷新自定义 tabBar
+    this.getTabBar && this.getTabBar().updateTabList();
+
     // 加载孩子积分
     if (loggedIn && !parent && app.globalData.currentMemberId) {
       this.loadChildPoints();

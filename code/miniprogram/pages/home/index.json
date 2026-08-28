@@ -3,7 +3,6 @@
     "task-card": "/components/task-card/index",
     "member-switcher": "/components/member-switcher/index",
     "point-display": "/components/point-display/index",
-    "empty-state": "/components/empty-state/index",
-    "tab-bar": "/components/tab-bar/index"
+    "empty-state": "/components/empty-state/index"
   }
 }

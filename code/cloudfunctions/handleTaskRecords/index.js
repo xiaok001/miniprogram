@@ -98,31 +98,24 @@ async function submitTask(openid, event) {
       return { success: false, error: '该任务今日已提交，等待确认' };
     }
 
-    // 创建新记录
-    // 如果是家长代操作，直接确认；如果是孩子提交，状态为 submitted
-    const isParent = operator.role === 'parent';
+    // 创建新记录：统一走 submitted 待审核流程，不自动加分
     const result = await db.collection('task_records').add({
       data: {
         familyId,
         memberId,
         taskId,
         date,
-        status: isParent ? 'confirmed' : 'submitted',
+        status: 'submitted',
         submittedBy: operator._id,
-        confirmedBy: isParent ? operator._id : null,
+        confirmedBy: null,
         createdAt: db.serverDate()
       }
     });
 
-    // 如果家长直接操作，同步加分
-    if (isParent) {
-      await addPoints(familyId, memberId, taskId, operator._id, result._id);
-    }
-
     return {
       success: true,
       recordId: result._id,
-      status: isParent ? 'confirmed' : 'submitted'
+      status: 'submitted'
     };
   } catch (err) {
     return { success: false, error: err.message };

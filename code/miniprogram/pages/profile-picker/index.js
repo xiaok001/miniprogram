@@ -1,14 +1,18 @@
 const app = getApp();
 const { initUserInfo, isParent } = require('../../utils/auth');
-const { getFamilyMembers } = require('../../utils/db');
+const { getFamilyMembers, verifyPin } = require('../../utils/db');
 const session = require('../../utils/session');
-const { showToast } = require('../../utils/util');
+const { showToast, showLoading, hideLoading } = require('../../utils/util');
 
 Page({
   data: {
     familyName: '',
     members: [],
-    isLoading: true
+    isLoading: true,
+    // PIN 验证
+    showPinModal: false,
+    pendingMember: null,
+    pinValue: ''
   },
 
   onLoad() {
@@ -16,11 +20,9 @@ Page({
   },
 
   async initAndLoad() {
-    // 确保已登录且有家庭
     if (!app.globalData.familyId) {
       const result = await initUserInfo(app);
       if (!result.success) {
-        // 无家庭，跳转首页创建
         wx.reLaunch({ url: '/pages/home/index' });
         return;
       }
@@ -28,15 +30,16 @@ Page({
 
     this.setData({ familyName: app.globalData.familyName });
 
-    // 加载家庭成员
     try {
       const result = await getFamilyMembers(app.globalData.familyId);
       if (result.success) {
-        // 个人设备场景：家长只能切换到孩子，不能切换成另一个家长
         const selfRole = app.globalData.selfMemberRole;
+        const selfId = app.globalData.selfMemberId;
         if (selfRole === 'parent' || selfRole === 'grandparent') {
-          const children = result.members.filter(m => m.role === 'child');
-          this.setData({ members: children });
+          const filtered = result.members.filter(m =>
+            m.role === 'child' || m._id === selfId
+          );
+          this.setData({ members: filtered });
         } else {
           this.setData({ members: result.members });
         }
@@ -51,15 +54,67 @@ Page({
   onSelectMember(e) {
     const { member } = e.currentTarget.dataset;
 
-    // 写入会话
-    session.login(member._id, app.globalData.familyId);
+    // 选择家长/长辈 → 需要 PIN 验证
+    if (member.role === 'parent' || member.role === 'grandparent') {
+      this.setData({
+        showPinModal: true,
+        pendingMember: member,
+        pinValue: ''
+      });
+      return;
+    }
 
-    // 更新 globalData
+    // 选择孩子 → 直接进入
+    this.doLogin(member);
+  },
+
+  onPinInput(e) {
+    const value = e.detail.value.replace(/\D/g, '').slice(0, 4);
+    this.setData({ pinValue: value });
+
+    // 输入满 4 位自动验证
+    if (value.length === 4) {
+      this.doVerifyPin();
+    }
+  },
+
+  async doVerifyPin() {
+    const { pendingMember, pinValue } = this.data;
+    if (!pendingMember || pinValue.length !== 4) return;
+
+    showLoading('验证中...');
+    try {
+      const result = await verifyPin(pendingMember._id, pinValue);
+      hideLoading();
+
+      if (result.success) {
+        this.setData({ showPinModal: false });
+        this.doLogin(pendingMember);
+      } else if (result.noPin) {
+        // 未设置 PIN，允许进入（首次使用场景）
+        this.setData({ showPinModal: false });
+        this.doLogin(pendingMember);
+      } else {
+        showToast(result.error || 'PIN 错误');
+        this.setData({ pinValue: '' });
+      }
+    } catch (err) {
+      hideLoading();
+      showToast('验证失败');
+    }
+  },
+
+  hidePinModal() {
+    this.setData({ showPinModal: false, pendingMember: null, pinValue: '' });
+  },
+
+  noop() {},
+
+  doLogin(member) {
+    session.login(member._id, app.globalData.familyId);
     app.globalData.currentMemberId = member._id;
     app.globalData.currentMemberName = member.name;
     app.globalData.currentMemberRole = member.role;
-
-    // 跳转首页
     wx.reLaunch({ url: '/pages/home/index' });
   }
 });
