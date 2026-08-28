@@ -39,19 +39,17 @@ Page({
   },
 
   onShow() {
-    // 检查会话是否超时（从后台恢复前台时）
     if (this.data.isLoggedIn && app.globalData.familyId) {
-      if (app.globalData.currentMemberId && session.checkExpired()) {
-        session.logoutAndRedirect();
-        return;
-      }
+      // 先 touch 刷新时间，避免刚切换 tab 就被判断超时
+      session.touch();
+
       if (!app.globalData.currentMemberId) {
         session.goToPicker();
         return;
       }
-      session.touch();
+
+      // 仅在 app 从后台恢复前台时 app.js 已检查过超时，这里不再重复检查
       this.setData({ role: app.globalData.currentMemberRole || 'parent' });
-      // 主动刷新自定义 tabBar 高亮状态
       this.getTabBar && this.getTabBar().setActive('home');
       this.loadData();
     } else if (!this.data.isLoggedIn) {

@@ -5,7 +5,7 @@
  */
 
 const SESSION_KEY = 'memberSession';
-const TIMEOUT_MS = 2 * 60 * 1000; // 2 分钟无操作超时
+const TIMEOUT_MS = 30 * 60 * 1000; // 30 分钟无操作超时
 
 /**
  * 登录：写入会话
