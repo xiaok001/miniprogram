@@ -32,10 +32,5 @@ Page({
 
     this.setData({ isLoading: false });
     hideLoading();
-  },
-
-  getRankMedal(rank) {
-    const medals = ['🥇', '🥈', '🥉'];
-    return rank <= 3 ? medals[rank - 1] : `#${rank}`;
   }
 });

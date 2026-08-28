@@ -6,6 +6,7 @@ Page({
   data: {
     familyId: '',
     penaltyItems: [],
+    enabledPenaltyItems: [],
     members: [],
     childMembers: [],
     isLoading: true,
@@ -55,7 +56,10 @@ Page({
       const result = await listPenaltyItems(this.data.familyId);
 
       if (result.success) {
-        this.setData({ penaltyItems: result.items });
+        this.setData({
+          penaltyItems: result.items,
+          enabledPenaltyItems: result.items.filter(p => p.status === 'enabled')
+        });
       }
     } catch (err) {
       console.error('加载惩罚项失败:', err);
@@ -128,13 +132,22 @@ Page({
   },
 
   selectPenaltyMember(e) {
-    this.setData({ 'triggerData.memberId': e.detail.value });
+    const idx = e.detail.value;
+    const member = this.data.childMembers[idx];
+    if (member) {
+      this.setData({
+        'triggerData.memberId': member._id,
+        selectedChildName: member.name
+      });
+    }
   },
 
   selectPenaltyItem(e) {
     const idx = e.detail.value;
-    const items = this.data.penaltyItems.filter(p => p.status === 'enabled');
-    this.setData({ 'triggerData.penaltyItemId': items[idx]._id });
+    const item = this.data.enabledPenaltyItems[idx];
+    if (item) {
+      this.setData({ 'triggerData.penaltyItemId': item._id });
+    }
   },
 
   onTriggerDescInput(e) {

@@ -1,7 +1,7 @@
 const app = getApp();
 const { isParent } = require('../../utils/auth');
 const { showToast, showLoading, hideLoading, showConfirm } = require('../../utils/util');
-const { clearAllCache } = require('../../utils/db');
+const { clearAllCache, getMyFamily } = require('../../utils/db');
 
 Page({
   data: {
@@ -41,7 +41,6 @@ Page({
 
   async loadChildPoints() {
     try {
-      const { getMyFamily } = require('../../utils/db');
       const result = await getMyFamily();
       if (result && result.success) {
         this.setData({ 'currentMember.points': result.points || 0 });
@@ -120,7 +119,7 @@ Page({
             app.globalData.currentMemberId = '';
             app.globalData.currentMemberName = '';
             app.globalData.currentMemberRole = '';
-            app.globalData.children = [];
+            app.globalData.familyMembers = [];
 
             // 重置当前页面状态
             this.setData({

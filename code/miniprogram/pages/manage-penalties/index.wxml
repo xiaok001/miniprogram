@@ -71,14 +71,14 @@
         <text class="form-label">选择孩子</text>
         <picker mode="selector" range="{{childMembers}}" range-key="name" bindchange="selectPenaltyMember">
           <view class="picker-display">
-            {{triggerData.memberId ? childMembers[0].name : '请选择'}}
+            {{selectedChildName || '请选择'}}
           </view>
         </picker>
       </view>
 
       <view class="form-group">
         <text class="form-label">选择惩罚项</text>
-        <picker mode="selector" range="{{penaltyItems}}" range-key="title" bindchange="selectPenaltyItem">
+        <picker mode="selector" range="{{enabledPenaltyItems}}" range-key="title" bindchange="selectPenaltyItem">
           <view class="picker-display">
             {{triggerData.penaltyItemId ? '已选择' : '请选择'}}
           </view>

@@ -1,7 +1,7 @@
 const app = getApp();
 const { initUserInfo, isParent } = require('../../utils/auth');
 const { formatDate, showLoading, hideLoading, showToast } = require('../../utils/util');
-const { getFamilyMembers, getTodayTasks, confirmTask, submitTask, rejectTask } = require('../../utils/db');
+const { getFamilyMembers, getTodayTasks, confirmTask, submitTask, rejectTask, getFamilyRanking } = require('../../utils/db');
 const session = require('../../utils/session');
 
 Page({
@@ -185,10 +185,7 @@ Page({
 
   async loadRankingPreview() {
     try {
-      const { result } = await wx.cloud.callFunction({
-        name: 'handleFamilyRanking',
-        data: { familyId: app.globalData.familyId }
-      });
+      const result = await getFamilyRanking(app.globalData.familyId);
 
       if (result.success) {
         const currentMember = result.ranking.find(r => r.memberId === app.globalData.currentMemberId);
@@ -295,7 +292,7 @@ Page({
         task.points
       );
       if (result.success) {
-        showToast('已确认 +${task.points} 积分');
+        showToast(`已确认 +${task.points} 积分`);
         await this.loadData();
       } else {
         showToast(result.error || '确认失败');

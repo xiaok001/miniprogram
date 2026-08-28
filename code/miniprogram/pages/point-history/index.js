@@ -47,7 +47,13 @@ Page({
       });
 
       if (result.success) {
-        const formattedRecords = result.records.map(r => ({
+        let filtered = result.records;
+        // 前端类型筛选
+        if (this.data.typeFilter !== 'all') {
+          filtered = filtered.filter(r => r.type === this.data.typeFilter);
+        }
+
+        const formattedRecords = filtered.map(r => ({
           ...r,
           createdAtFormatted: formatTimestamp(r.createdAt),
           typeLabel: this.getTypeLabel(r.type),

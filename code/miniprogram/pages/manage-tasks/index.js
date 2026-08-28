@@ -1,5 +1,5 @@
 const app = getApp();
-const { showLoading, hideLoading, showToast, showSuccess, showConfirm } = require('../../utils/util');
+const { showLoading, hideLoading, showToast, showSuccess } = require('../../utils/util');
 const { listTasks, addTask, toggleTask } = require('../../utils/db');
 
 Page({
