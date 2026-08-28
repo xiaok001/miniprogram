@@ -18,7 +18,7 @@
         </view>
       </view>
       <view class="task-toggle" data-task="{{item}}" bindtap="toggleTask">
-        <text class="toggle-text {{item.status === 'enabled' ? 'active' : 'inactive'}}">
+        <text class="pill-toggle {{item.status === 'enabled' ? 'on' : 'off'}}">
           {{item.status === 'enabled' ? '启用' : '禁用'}}
         </text>
       </view>

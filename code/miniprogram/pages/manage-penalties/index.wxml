@@ -16,7 +16,7 @@
         <text class="penalty-points">-{{item.points}} 积分</text>
       </view>
       <view class="penalty-toggle" data-item="{{item}}" bindtap="toggleItem">
-        <text class="toggle-text {{item.status === 'enabled' ? 'active' : 'inactive'}}">
+        <text class="pill-toggle {{item.status === 'enabled' ? 'on' : 'off'}}">
           {{item.status === 'enabled' ? '启用' : '禁用'}}
         </text>
       </view>

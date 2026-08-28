@@ -13,7 +13,7 @@
         <text class="reward-cost">{{item.costPoints}} 积分</text>
       </view>
       <view class="reward-toggle" data-reward="{{item}}" bindtap="toggleReward">
-        <text class="toggle-text {{item.status === 'enabled' ? 'active' : 'inactive'}}">
+        <text class="pill-toggle {{item.status === 'enabled' ? 'on' : 'off'}}">
           {{item.status === 'enabled' ? '启用' : '禁用'}}
         </text>
       </view>

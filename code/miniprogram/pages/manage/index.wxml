@@ -20,7 +20,7 @@
           <text class="menu-title">奖励商城</text>
           <text class="menu-desc">用积分兑换奖励</text>
         </view>
-        <text class="menu-arrow">></text>
+        <view class="chevron-right"></view>
       </view>
 
       <view class="menu-item" bindtap="goToPoints">
@@ -29,7 +29,7 @@
           <text class="menu-title">积分明细</text>
           <text class="menu-desc">查看积分收入和支出</text>
         </view>
-        <text class="menu-arrow">></text>
+        <view class="chevron-right"></view>
       </view>
 
       <view class="menu-item" bindtap="goToRedemptions">
@@ -38,7 +38,7 @@
           <text class="menu-title">兑换记录</text>
           <text class="menu-desc">查看历史兑换</text>
         </view>
-        <text class="menu-arrow">></text>
+        <view class="chevron-right"></view>
       </view>
 
       <view class="menu-item" bindtap="goToRanking">
@@ -47,7 +47,7 @@
           <text class="menu-title">家庭成长榜</text>
           <text class="menu-desc">看看谁进步最多</text>
         </view>
-        <text class="menu-arrow">></text>
+        <view class="chevron-right"></view>
       </view>
     </view>
   </view>
@@ -68,7 +68,7 @@
         <text class="menu-title">{{item.title}}</text>
         <text class="menu-desc">{{item.desc}}</text>
       </view>
-      <text class="menu-arrow">></text>
+      <view class="chevron-right"></view>
     </view>
 
     <view class="danger-zone">

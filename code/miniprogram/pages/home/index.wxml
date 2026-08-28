@@ -51,7 +51,7 @@
         <text class="guide-title">还没有添加孩子</text>
         <text class="guide-desc">点击添加家庭成员，开始记录成长吧</text>
       </view>
-      <text class="guide-arrow">></text>
+      <text class="guide-arrow">›</text>
     </view>
 
     <!-- 待审核任务（家长视角） -->
@@ -164,7 +164,7 @@
     <view class="section">
       <view class="section-header">
         <text class="section-title">🏆 家庭成长榜</text>
-        <text class="section-link" bindtap="goToRanking">查看全部 ></text>
+        <text class="section-link" bindtap="goToRanking">查看全部 ›</text>
       </view>
 
       <view class="ranking-preview" wx:if="{{rankingPreview.length > 0}}">

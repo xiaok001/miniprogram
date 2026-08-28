@@ -102,11 +102,6 @@
   color: #636E72;
 }
 
-.menu-arrow {
-  font-size: 32rpx;
-  color: #B2BEC3;
-}
-
 .danger-zone {
   margin-top: 60rpx;
   padding-top: 40rpx;
