@@ -18,6 +18,7 @@
         <text wx:elif="{{item.role === 'parent'}}">👨</text>
         <text wx:elif="{{item.role === 'grandparent'}}">👴</text>
         <text wx:else>👦</text>
+        <text class="picker-lock" wx:if="{{item.role === 'parent' || item.role === 'grandparent'}}">🔒</text>
       </view>
       <text class="picker-name">{{item.name}}</text>
       <text class="picker-role" wx:if="{{item.role === 'parent'}}">家长</text>
@@ -27,6 +28,11 @@
 
   <view class="picker-empty" wx:else>
     <text class="picker-empty-text">暂无家庭成员</text>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="picker-footer">
+    <button class="btn-logout" bindtap="onLogout">退出登录</button>
   </view>
 
   <!-- PIN 验证弹窗 -->
@@ -44,11 +50,14 @@
         class="pin-input"
         type="number"
         maxlength="4"
-        focus="{{showPinModal}}"
+        placeholder="请输入 4 位 PIN"
         value="{{pinValue}}"
         bindinput="onPinInput"
         bindconfirm="doVerifyPin"
       />
+      <view class="pin-hint" wx:if="{{pendingMember && !pendingMember.hasPin}}">
+        <text class="pin-hint-text">该账号未设置 PIN，请先在成员管理中设置</text>
+      </view>
       <button class="pin-cancel" bindtap="hidePinModal">取消</button>
     </view>
   </view>

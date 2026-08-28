@@ -51,8 +51,8 @@ Page({
       }
       session.touch();
       this.setData({ role: app.globalData.currentMemberRole || 'parent' });
-      // 主动刷新自定义 tabBar（微信框架不会自动刷新）
-      this.getTabBar && this.getTabBar().updateTabList();
+      // 主动刷新自定义 tabBar 高亮状态
+      this.getTabBar && this.getTabBar().setActive('home');
       this.loadData();
     } else if (!this.data.isLoggedIn) {
       this.initApp();

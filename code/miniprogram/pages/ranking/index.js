@@ -8,6 +8,7 @@ Page({
   },
 
   onShow() {
+    this.getTabBar && this.getTabBar().setActive('trophy');
     this.loadRanking();
   },
 

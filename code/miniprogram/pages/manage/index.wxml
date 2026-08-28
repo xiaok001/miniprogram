@@ -79,4 +79,4 @@
   </view>
 </view>
 
-<custom-tab-bar current="settings" />
+<custom-tab-bar />

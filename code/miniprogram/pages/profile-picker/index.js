@@ -1,15 +1,14 @@
 const app = getApp();
-const { initUserInfo, isParent } = require('../../utils/auth');
+const { initUserInfo } = require('../../utils/auth');
 const { getFamilyMembers, verifyPin } = require('../../utils/db');
 const session = require('../../utils/session');
-const { showToast, showLoading, hideLoading } = require('../../utils/util');
+const { showToast, showLoading, hideLoading, showConfirm } = require('../../utils/util');
 
 Page({
   data: {
     familyName: '',
     members: [],
     isLoading: true,
-    // PIN 验证
     showPinModal: false,
     pendingMember: null,
     pinValue: ''
@@ -35,14 +34,20 @@ Page({
       if (result.success) {
         const selfRole = app.globalData.selfMemberRole;
         const selfId = app.globalData.selfMemberId;
+        let filtered;
         if (selfRole === 'parent' || selfRole === 'grandparent') {
-          const filtered = result.members.filter(m =>
+          filtered = result.members.filter(m =>
             m.role === 'child' || m._id === selfId
           );
-          this.setData({ members: filtered });
         } else {
-          this.setData({ members: result.members });
+          filtered = result.members;
         }
+        // 标记哪些成员已设 PIN
+        filtered = filtered.map(m => ({
+          ...m,
+          hasPin: !!m.pinHash
+        }));
+        this.setData({ members: filtered });
       }
     } catch (err) {
       console.error('加载成员失败:', err);
@@ -54,7 +59,7 @@ Page({
   onSelectMember(e) {
     const { member } = e.currentTarget.dataset;
 
-    // 选择家长/长辈 → 需要 PIN 验证
+    // 家长/长辈 → 需要 PIN 验证
     if (member.role === 'parent' || member.role === 'grandparent') {
       this.setData({
         showPinModal: true,
@@ -64,15 +69,13 @@ Page({
       return;
     }
 
-    // 选择孩子 → 直接进入
+    // 孩子 → 直接进入
     this.doLogin(member);
   },
 
   onPinInput(e) {
     const value = e.detail.value.replace(/\D/g, '').slice(0, 4);
     this.setData({ pinValue: value });
-
-    // 输入满 4 位自动验证
     if (value.length === 4) {
       this.doVerifyPin();
     }
@@ -91,9 +94,10 @@ Page({
         this.setData({ showPinModal: false });
         this.doLogin(pendingMember);
       } else if (result.noPin) {
-        // 未设置 PIN，允许进入（首次使用场景）
-        this.setData({ showPinModal: false });
-        this.doLogin(pendingMember);
+        // 未设 PIN：不放行，提示用户先设置
+        hideLoading();
+        showToast('请先在成员管理中设置 PIN');
+        this.setData({ pinValue: '' });
       } else {
         showToast(result.error || 'PIN 错误');
         this.setData({ pinValue: '' });
@@ -116,5 +120,11 @@ Page({
     app.globalData.currentMemberName = member.name;
     app.globalData.currentMemberRole = member.role;
     wx.reLaunch({ url: '/pages/home/index' });
+  },
+
+  async onLogout() {
+    const confirmed = await showConfirm('退出后将回到登录页，已绑定微信的成员可自动重新登录', '确认退出');
+    if (!confirmed) return;
+    session.logoutToHome();
   }
 });

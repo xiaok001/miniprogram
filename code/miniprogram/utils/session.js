@@ -86,6 +86,25 @@ function logoutAndRedirect() {
   goToPicker();
 }
 
+/**
+ * 退出登录：清空会话 + 重置家庭状态 → 回到首页重新初始化
+ * 已绑定 openid 的成员会通过 initUserInfo 自动找回家庭，不需要邀请码
+ */
+function logoutToHome() {
+  logout();
+  const app = getApp();
+  app.globalData.familyId = '';
+  app.globalData.familyName = '';
+  app.globalData.selfMemberId = '';
+  app.globalData.selfMemberRole = '';
+  app.globalData.currentMemberId = '';
+  app.globalData.currentMemberName = '';
+  app.globalData.currentMemberRole = '';
+  setTimeout(() => {
+    wx.reLaunch({ url: '/pages/home/index' });
+  }, 50);
+}
+
 module.exports = {
   login,
   logout,
@@ -94,5 +113,6 @@ module.exports = {
   checkExpired,
   goToPicker,
   logoutAndRedirect,
+  logoutToHome,
   TIMEOUT_MS
 };

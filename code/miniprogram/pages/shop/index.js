@@ -10,6 +10,7 @@ Page({
   },
 
   onShow() {
+    this.getTabBar && this.getTabBar().setActive('gift');
     this.loadData();
   },
 

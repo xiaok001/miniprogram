@@ -30,8 +30,8 @@ Page({
       }
     });
 
-    // 主动刷新自定义 tabBar
-    this.getTabBar && this.getTabBar().updateTabList();
+    // 主动刷新自定义 tabBar 高亮状态
+    this.getTabBar && this.getTabBar().setActive('settings');
 
     // 加载孩子积分
     if (loggedIn && !parent && app.globalData.currentMemberId) {
