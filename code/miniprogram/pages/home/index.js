@@ -373,11 +373,12 @@ Page({
   },
 
   onInviteCodeInput(e) {
-    this.setData({ inviteCode: e.detail.value.toUpperCase() });
+    const val = (e.detail.value || '').trim().toUpperCase();
+    this.setData({ inviteCode: val });
   },
 
   async joinFamily() {
-    const code = this.data.inviteCode.trim();
+    const code = (this.data.inviteCode || '').trim().toUpperCase();
     if (!code || code.length < 4) {
       showToast('请输入有效邀请码');
       return;
@@ -391,7 +392,7 @@ Page({
       });
       hideLoading();
 
-      if (result.success) {
+      if (result && result.success) {
         // 填充 globalData
         app.globalData.openid = result.openid || app.globalData.openid;
         app.globalData.familyId = result.familyId;
@@ -412,15 +413,23 @@ Page({
           isLoggedIn: true,
           showJoinForm: false,
           familyName: result.familyName,
-          isParent: result.role === 'parent' || result.role === 'grandparent'
+          isParent: result.role === 'parent' || result.role === 'grandparent',
+          role: result.role || 'parent'
         });
+
+        // 刷新自定义 TabBar 角色权限与高亮
+        if (typeof this.getTabBar === 'function' && this.getTabBar()) {
+          this.getTabBar().updateTabList();
+          this.getTabBar().setActive('home');
+        }
+
         await this.loadData();
       } else {
-        showToast(result.error || '邀请码无效');
+        showToast((result && result.error) || '邀请码无效');
       }
     } catch (err) {
       hideLoading();
-      showToast('加入失败');
+      showToast('加入失败，请重试');
     }
   },
 

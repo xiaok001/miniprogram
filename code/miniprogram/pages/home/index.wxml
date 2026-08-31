@@ -14,9 +14,6 @@
       <text class="join-divider">已有家庭？</text>
       <button class="btn-outline welcome-btn" bindtap="showJoinModal">输入邀请码加入</button>
     </view>
-    <view class="welcome-guide-link" bindtap="goToGuide">
-      <text class="guide-link-text">📖 了解小程序是做什么的？查看使用指南 →</text>
-    </view>
   </view>
 
   <!-- 输入邀请码弹窗 -->
@@ -54,7 +51,7 @@
         <text class="guide-title">还没有添加孩子</text>
         <text class="guide-desc">点击添加家庭成员，开始记录成长吧</text>
       </view>
-      <view class="guide-arrow"></view>
+      <text class="guide-arrow">›</text>
     </view>
 
     <!-- 待审核任务（家长视角） -->
@@ -167,10 +164,7 @@
     <view class="section">
       <view class="section-header">
         <text class="section-title">🏆 家庭成长榜</text>
-        <view class="section-link" bindtap="goToRanking">
-          <text class="section-link-text">查看全部</text>
-          <view class="chevron-right"></view>
-        </view>
+        <text class="section-link" bindtap="goToRanking">查看全部 ></text>
       </view>
 
       <view class="ranking-preview" wx:if="{{rankingPreview.length > 0}}">
@@ -200,12 +194,8 @@
         <text class="action-icon">📋</text>
         <text class="action-text">兑换记录</text>
       </view>
-      <view class="action-item" bindtap="goToGuide">
-        <text class="action-icon">📖</text>
-        <text class="action-text">使用指南</text>
-      </view>
     </view>
   </view>
 </view>
-
+<!--  -->
 <custom-tab-bar />

@@ -25,14 +25,18 @@
   <!-- 成员列表 -->
   <view class="member-list" wx:if="{{members.length > 0}}">
     <view class="member-item" wx:for="{{members}}" wx:key="_id">
-      <view class="member-avatar">
+      <view class="member-avatar" data-member="{{item}}" bindtap="showEditMember">
         <text wx:if="{{item.avatar}}">{{item.avatar}}</text>
         <text wx:elif="{{item.role === 'parent'}}">👨</text>
         <text wx:elif="{{item.role === 'grandparent'}}">👴</text>
         <text wx:else>👦</text>
+        <text class="avatar-edit-badge">✏️</text>
       </view>
-      <view class="member-info">
-        <text class="member-name">{{item.name}}</text>
+      <view class="member-info" data-member="{{item}}" bindtap="showEditMember">
+        <view class="member-name-row">
+          <text class="member-name">{{item.name}}</text>
+          <text class="member-edit-hint">编辑</text>
+        </view>
         <view class="member-meta">
           <text class="member-role" wx:if="{{item.role === 'parent'}}">家长</text>
           <text class="member-role" wx:elif="{{item.role === 'grandparent'}}">长辈</text>
@@ -50,11 +54,53 @@
         <button wx:if="{{item.role === 'parent' || item.role === 'grandparent'}}" class="pin-btn {{item.pinHash ? 'pin-set' : ''}}" data-member="{{item}}" bindtap="showSetPin">
           {{item.pinHash ? '已设PIN' : '设置PIN'}}
         </button>
+        <button wx:if="{{item._id !== selfMemberId && members.length > 1}}" class="remove-btn" data-member="{{item}}" bindtap="onRemoveMember">
+          移除
+        </button>
       </view>
     </view>
   </view>
 
   <empty-state wx:else icon="👨‍👩‍👧‍👦" text="还没有家庭成员" />
+
+  <!-- 底部退出家庭区域 -->
+  <view class="leave-family-container">
+    <button class="btn-leave-family" bindtap="onLeaveFamily">退出当前家庭</button>
+  </view>
+
+  <!-- 编辑成员资料弹窗 -->
+  <view class="modal-mask" wx:if="{{showEditForm}}" bindtap="hideEditForm">
+    <view class="modal-content" catchtap="noop">
+      <text class="modal-title">编辑成员资料</text>
+
+      <view class="form-group">
+        <text class="form-label">成员名称</text>
+        <input class="form-input" placeholder="请输入成员名称" value="{{editMember.name}}" bindinput="onEditNameInput" maxlength="12" />
+      </view>
+
+      <view class="form-group">
+        <text class="form-label">选择头像</text>
+        <view class="avatar-grid">
+          <view class="avatar-grid-inner">
+            <view
+              wx:for="{{editAvatarList}}"
+              wx:key="*this"
+              class="avatar-item {{editMember.avatar === item ? 'selected' : ''}}"
+              data-avatar="{{item}}"
+              bindtap="selectEditAvatar"
+            >
+              <text>{{item}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="modal-actions">
+        <button class="btn-secondary" bindtap="hideEditForm">取消</button>
+        <button class="btn-primary" bindtap="submitEditMember">保存</button>
+      </view>
+    </view>
+  </view>
 
   <!-- 添加成员弹窗 -->
   <view class="modal-mask" wx:if="{{showAddForm}}" bindtap="hideAddForm">

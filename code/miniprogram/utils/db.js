@@ -81,6 +81,50 @@ async function addMember(familyId, name, avatar, role) {
   }
 }
 
+async function updateMemberProfile(memberId, name, avatar) {
+  try {
+    const { result } = await wx.cloud.callFunction({
+      name: 'handleAuth',
+      data: {
+        action: 'updateMemberProfile',
+        memberId,
+        name,
+        avatar
+      }
+    });
+    return result;
+  } catch (err) {
+    console.error('updateMemberProfile 失败:', err);
+    return { success: false, error: err.message || '修改成员资料失败' };
+  }
+}
+
+async function leaveFamily() {
+  try {
+    const { result } = await wx.cloud.callFunction({
+      name: 'handleAuth',
+      data: { action: 'leaveFamily' }
+    });
+    return result;
+  } catch (err) {
+    console.error('leaveFamily 失败:', err);
+    return { success: false, error: err.message || '退出家庭失败' };
+  }
+}
+
+async function removeMember(memberId) {
+  try {
+    const { result } = await wx.cloud.callFunction({
+      name: 'handleAuth',
+      data: { action: 'removeMember', memberId }
+    });
+    return result;
+  } catch (err) {
+    console.error('removeMember 失败:', err);
+    return { success: false, error: err.message || '移除成员失败' };
+  }
+}
+
 // ========== 直连云数据库：今日任务 ==========
 
 async function getTodayTasks(familyId, memberId, date) {
@@ -377,6 +421,9 @@ module.exports = {
   verifyPin,
   getFamilyMembers,
   addMember,
+  updateMemberProfile,
+  leaveFamily,
+  removeMember,
   getTodayTasks,
   listTasks,
   addTask,

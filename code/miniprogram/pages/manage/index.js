@@ -1,7 +1,8 @@
 const app = getApp();
 const { isParent } = require('../../utils/auth');
 const { showToast, showLoading, hideLoading, showConfirm } = require('../../utils/util');
-const { clearAllCache, getMyFamily } = require('../../utils/db');
+const { clearAllCache, getMyFamily, leaveFamily } = require('../../utils/db');
+const session = require('../../utils/session');
 
 Page({
   data: {
@@ -141,6 +142,46 @@ Page({
     } catch (err) {
       hideLoading();
       showToast('清除失败');
+    }
+  },
+
+  // 退出当前家庭
+  async onLeaveFamily() {
+    const confirmed = await showConfirm(
+      '退出后您的微信将与当前家庭解绑，可重新创建或加入新家庭。确定退出吗？',
+      '退出家庭'
+    );
+    if (!confirmed) return;
+
+    showLoading('正在退出...');
+    try {
+      const result = await leaveFamily();
+      hideLoading();
+
+      if (result && result.success) {
+        session.logout();
+        clearAllCache();
+
+        app.globalData.familyId = '';
+        app.globalData.familyName = '';
+        app.globalData.selfMemberId = '';
+        app.globalData.selfMemberName = '';
+        app.globalData.selfMemberRole = '';
+        app.globalData.currentMemberId = '';
+        app.globalData.currentMemberName = '';
+        app.globalData.currentMemberRole = '';
+        app.globalData.familyMembers = [];
+
+        showToast(result.dissolved ? '家庭已解散' : '已退出家庭');
+        setTimeout(() => {
+          wx.reLaunch({ url: '/pages/home/index' });
+        }, 300);
+      } else {
+        showToast((result && result.error) || '退出失败');
+      }
+    } catch (err) {
+      hideLoading();
+      showToast('退出失败，请重试');
     }
   }
 });

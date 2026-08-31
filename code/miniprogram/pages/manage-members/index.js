@@ -1,12 +1,13 @@
 const app = getApp();
-const { showLoading, hideLoading, showToast, showSuccess } = require('../../utils/util');
-const { getFamilyMembers, addMember, setPin } = require('../../utils/db');
+const { showLoading, hideLoading, showToast, showSuccess, showConfirm } = require('../../utils/util');
+const { getFamilyMembers, addMember, setPin, updateMemberProfile, leaveFamily, removeMember } = require('../../utils/db');
 const session = require('../../utils/session');
 
 Page({
   data: {
     familyId: '',
     familyName: '',
+    selfMemberId: '',
     members: [],
     isLoading: true,
     needCreateFamily: false,
@@ -17,6 +18,15 @@ Page({
       avatar: '👦',
       role: 'child'
     },
+    // 编辑成员资料
+    showEditForm: false,
+    editMember: {
+      _id: '',
+      name: '',
+      avatar: '',
+      role: ''
+    },
+    editAvatarList: [],
     roleOptions: [
       { value: 'parent', label: '家长', avatars: ['👨', '👩', '🧑', '👤'] },
       { value: 'grandparent', label: '长辈', avatars: ['👴', '👵', '🧓', '🤶'] },
@@ -29,6 +39,7 @@ Page({
   },
 
   onLoad(options) {
+    this.setData({ selfMemberId: app.globalData.selfMemberId || '' });
     if (options.action === 'create' || !app.globalData.familyId) {
       this.setData({ needCreateFamily: true, isLoading: false });
     } else {
@@ -40,6 +51,7 @@ Page({
   },
 
   onShow() {
+    this.setData({ selfMemberId: app.globalData.selfMemberId || '' });
     if (!this.data.needCreateFamily && this.data.familyId) {
       this.loadMembers();
     }
@@ -243,6 +255,132 @@ Page({
     } catch (err) {
       hideLoading();
       showToast('生成失败');
+    }
+  },
+
+  // 显示编辑成员资料弹窗
+  showEditMember(e) {
+    const { member } = e.currentTarget.dataset;
+    if (!member) return;
+
+    const option = this.data.roleOptions.find(o => o.value === member.role);
+    const avatars = option ? option.avatars : ['👨', '👩', '👦', '👧'];
+
+    this.setData({
+      showEditForm: true,
+      editAvatarList: avatars,
+      editMember: {
+        _id: member._id,
+        name: member.name,
+        avatar: member.avatar || avatars[0],
+        role: member.role
+      }
+    });
+  },
+
+  hideEditForm() {
+    this.setData({ showEditForm: false });
+  },
+
+  onEditNameInput(e) {
+    this.setData({ 'editMember.name': e.detail.value });
+  },
+
+  selectEditAvatar(e) {
+    const { avatar } = e.currentTarget.dataset;
+    this.setData({ 'editMember.avatar': avatar });
+  },
+
+  async submitEditMember() {
+    const { editMember } = this.data;
+    const cleanName = (editMember.name || '').trim();
+    if (!cleanName) {
+      showToast('请输入成员名称');
+      return;
+    }
+
+    showLoading('保存中...');
+    try {
+      const result = await updateMemberProfile(editMember._id, cleanName, editMember.avatar);
+      hideLoading();
+
+      if (result && result.success) {
+        showSuccess('修改成功');
+        this.setData({ showEditForm: false });
+
+        // 如果修改的是当前登录身份，同步更新全局数据
+        if (editMember._id === app.globalData.currentMemberId) {
+          app.globalData.currentMemberName = cleanName;
+        }
+        if (editMember._id === app.globalData.selfMemberId) {
+          app.globalData.selfMemberName = cleanName;
+        }
+
+        await this.loadMembers();
+      } else {
+        showToast((result && result.error) || '保存失败');
+      }
+    } catch (err) {
+      hideLoading();
+      showToast('保存失败');
+    }
+  },
+
+  // 移除成员
+  async onRemoveMember(e) {
+    const { member } = e.currentTarget.dataset;
+    if (!member) return;
+
+    const confirmed = await showConfirm(`确定要将「${member.name}」移出家庭吗？移出后其微信绑定将解除。`, '确认移除');
+    if (!confirmed) return;
+
+    showLoading('移除中...');
+    try {
+      const result = await removeMember(member._id);
+      hideLoading();
+
+      if (result && result.success) {
+        showSuccess('已移出家庭');
+        await this.loadMembers();
+      } else {
+        showToast((result && result.error) || '移除失败');
+      }
+    } catch (err) {
+      hideLoading();
+      showToast('移除失败');
+    }
+  },
+
+  // 退出当前家庭
+  async onLeaveFamily() {
+    const confirmed = await showConfirm('退出后您的微信将与当前家庭解绑，可重新创建或加入新家庭。确定退出吗？', '退出家庭');
+    if (!confirmed) return;
+
+    showLoading('正在退出...');
+    try {
+      const result = await leaveFamily();
+      hideLoading();
+
+      if (result && result.success) {
+        session.logout();
+        app.globalData.familyId = '';
+        app.globalData.familyName = '';
+        app.globalData.selfMemberId = '';
+        app.globalData.selfMemberRole = '';
+        app.globalData.currentMemberId = '';
+        app.globalData.currentMemberName = '';
+        app.globalData.currentMemberRole = '';
+
+        showToast(result.dissolved ? '家庭已解散' : '已退出家庭');
+        setTimeout(() => {
+          wx.reLaunch({ url: '/pages/home/index' });
+        }, 300);
+      } else {
+        showToast((result && result.error) || '退出失败');
+      }
+    } catch (err) {
+      hideLoading();
+      showToast('退出失败，请重试');
     }
   }
 });
