@@ -127,7 +127,7 @@
 
       <!-- 进度条 -->
       <view class="progress-bar" wx:if="{{totalTasks > 0}}">
-        <view class="progress-bar-fill" style="width: {{totalTasks > 0 ? (completedCount / totalTasks * 100) : 0}}%"></view>
+        <view class="progress-bar-fill" style="width: {{progressWidth}}"></view>
       </view>
 
       <!-- 孩子视角：醒目的完成任务按钮 -->

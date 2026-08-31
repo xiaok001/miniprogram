@@ -19,6 +19,8 @@ Page({
     todayTasks: [],
     completedCount: 0,
     totalTasks: 0,
+    progressPercent: 0,
+    progressWidth: '0%',
     // 本周积分（简单统计）
     weeklyPoints: 0,
     // 排行榜预览
@@ -170,10 +172,15 @@ Page({
       );
 
       if (result.success) {
+        const completed = result.completed || 0;
+        const total = result.total || 0;
+        const progressPercent = total > 0 ? Math.min(100, Math.round((completed / total) * 100)) : 0;
         this.setData({
-          todayTasks: result.tasks,
-          completedCount: result.completed,
-          totalTasks: result.total
+          todayTasks: result.tasks || [],
+          completedCount: completed,
+          totalTasks: total,
+          progressPercent: progressPercent,
+          progressWidth: `${progressPercent}%`
         });
       }
     } catch (err) {
